@@ -97,7 +97,7 @@ body.theme-dark{
 .new-cal-left-tag{
   position:fixed;
   left:0;
-  top:52%;
+  top:60%;
   transform:translateY(-50%);
   z-index:190;
   writing-mode:vertical-rl;
@@ -142,45 +142,64 @@ body.theme-dark .new-cal-left-tag{
   height:12px;
 }
 
-.header-music-btn{
-  background:linear-gradient(135deg,var(--accent-soft) 0%,rgba(99,102,241,0.14) 100%);
-  border-color:rgba(59,130,246,0.36);
-  color:var(--accent);
-  padding:0 12px;
-  height:36px;
-  border-radius:10px;
-  font-size:12px;
+.music-left-tag{
+  position:fixed;
+  left:0;
+  top:42%;
+  transform:translateY(-50%);
+  z-index:190;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  width:auto;
+  height:auto;
+  min-width:30px;
+  min-height:82px;
+  padding:10px 5px;
+  border-radius:0 14px 14px 0;
+  border:1px solid rgba(59,130,246,0.36);
+  border-left:0;
+  background:linear-gradient(180deg,var(--surface-elevated) 0%,var(--accent-soft) 100%);
+  color:var(--ink);
+  font-size:10.5px;
   font-weight:700;
-  flex-shrink:0;
-  box-shadow:0 1px 3px rgba(37,99,235,0.08),inset 0 1px 0 rgba(255,255,255,0.4);
+  letter-spacing:0.05em;
+  box-shadow:4px 8px 22px rgba(15,23,42,0.16),inset 0 1px 0 rgba(255,255,255,0.45);
+  gap:5px;
+  will-change:transform;
 }
-body.theme-dark .header-music-btn{
-  background:linear-gradient(135deg,rgba(59,130,246,0.18) 0%,rgba(99,102,241,0.2) 100%);
-  border-color:rgba(96,165,250,0.38);
-  color:#93c5fd;
-  box-shadow:0 2px 6px rgba(0,0,0,0.28),inset 0 1px 0 rgba(255,255,255,0.08);
+body.theme-dark .music-left-tag{
+  background:linear-gradient(180deg,#151e30 0%,#18294a 100%);
+  border-color:rgba(96,165,250,0.35);
+  box-shadow:4px 10px 24px rgba(2,6,23,0.6),inset 0 1px 0 rgba(255,255,255,0.12);
 }
-.header-music-btn:hover,
-.header-music-btn.is-open,
-.header-music-btn.is-playing{
-  background:linear-gradient(135deg,#2563eb 0%,#4f46e5 100%);
+.music-left-tag:hover{
+  background:linear-gradient(180deg,#3b82f6 0%,#4f46e5 100%);
+  border-color:rgba(147,197,253,0.6);
+  color:#ffffff;
+  transform:translateY(-50%) translateX(2px);
+  box-shadow:6px 10px 26px rgba(37,99,235,0.38),inset 0 1px 0 rgba(255,255,255,0.35);
+}
+.music-left-tag.is-open,
+.music-left-tag.is-playing{
+  background:linear-gradient(180deg,#2563eb 0%,#4f46e5 100%);
   border-color:rgba(147,197,253,0.65);
   color:#ffffff;
-  box-shadow:0 6px 16px rgba(37,99,235,0.32),inset 0 1px 0 rgba(255,255,255,0.28);
+  box-shadow:5px 8px 24px rgba(79,70,229,0.35),inset 0 1px 0 rgba(255,255,255,0.3);
 }
-.header-music-btn svg{
-  width:14px;
-  height:14px;
+.music-left-tag svg{
+  width:12px;
+  height:12px;
 }
 
 .music-drawer{
   position:fixed;
-  top:68px;
-  right:clamp(14px,3vw,32px);
+  left:36px;
+  top:42%;
+  transform:translateY(-50%);
   z-index:220;
-  width:316px;
-  max-width:calc(100vw - 28px);
-  max-height:74vh;
+  width:326px;
+  max-width:calc(100vw - 80px);
+  max-height:78vh;
   background:var(--surface-elevated);
   border:1px solid var(--line-strong);
   border-radius:16px;
@@ -188,7 +207,7 @@ body.theme-dark .header-music-btn{
   padding:14px;
   display:none;
   flex-direction:column;
-  gap:10px;
+  gap:9px;
 }
 .music-drawer.open{
   display:flex;
@@ -245,6 +264,115 @@ body.theme-dark .header-music-btn{
   box-shadow:none;
   opacity:0.94;
 }
+.music-mini-player{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:7px 9px;
+  border-radius:10px;
+  background:var(--surface-subtle);
+  border:1px solid var(--line);
+  transition:background .16s ease,border-color .16s ease;
+}
+body.theme-dark .music-mini-player{
+  background:rgba(21,30,48,0.92);
+  border-color:var(--line-strong);
+}
+.music-mini-controls{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  flex-shrink:0;
+}
+.music-mini-btn{
+  width:28px;
+  height:28px;
+  min-width:28px;
+  padding:0;
+  border-radius:8px;
+  background:var(--surface-elevated);
+  border:1px solid var(--line-strong);
+  color:var(--ink);
+  box-shadow:var(--shadow-xs);
+  transition:background .14s ease,color .14s ease,border-color .14s ease;
+}
+.music-mini-btn:hover{
+  background:var(--accent-soft);
+  border-color:var(--accent);
+  color:var(--accent);
+  transform:none;
+  box-shadow:none;
+}
+.music-mini-btn.is-primary{
+  width:32px;
+  height:32px;
+  min-width:32px;
+  border-radius:9px;
+  background:var(--accent);
+  border-color:transparent;
+  color:#ffffff;
+}
+.music-mini-btn.is-primary:hover{
+  background:var(--accent-hover);
+  color:#ffffff;
+}
+.music-mini-btn svg{
+  width:13px;
+  height:13px;
+}
+.music-mini-info{
+  min-width:0;
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.music-now-playing{
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.music-mini-time{
+  font-size:10px;
+  font-weight:600;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.music-quick-tags{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  overflow-x:auto;
+  padding-bottom:2px;
+  scrollbar-width:none;
+}
+.music-quick-tags::-webkit-scrollbar{display:none}
+.music-tag-chip{
+  height:23px;
+  padding:0 8px;
+  border-radius:999px;
+  background:var(--surface-subtle);
+  border:1px solid var(--line);
+  color:var(--ink-secondary);
+  font-size:10px;
+  font-weight:650;
+  flex-shrink:0;
+  box-shadow:none;
+}
+.music-tag-chip:hover{
+  background:var(--accent-soft);
+  border-color:var(--accent);
+  color:var(--accent);
+  transform:none;
+  box-shadow:none;
+}
 .music-status{
   font-size:11px;
   color:var(--muted);
@@ -255,7 +383,7 @@ body.theme-dark .header-music-btn{
   margin:0;
   padding:0;
   overflow-y:auto;
-  max-height:190px;
+  max-height:210px;
   display:flex;
   flex-direction:column;
   gap:6px;
@@ -269,6 +397,11 @@ body.theme-dark .header-music-btn{
   border-radius:9px;
   background:var(--surface-subtle);
   border:1px solid var(--line);
+  transition:border-color .12s ease,background .12s ease;
+}
+.music-item.is-active{
+  border-color:var(--accent);
+  background:var(--accent-soft);
 }
 .music-item-meta{
   min-width:0;
@@ -309,30 +442,14 @@ body.theme-dark .header-music-btn{
   box-shadow:none;
   background:var(--accent-hover);
 }
-.music-player-box{
-  border-top:1px solid var(--line);
-  padding-top:9px;
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-}
-.music-now-playing{
-  font-size:11.5px;
-  font-weight:700;
-  color:var(--ink);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
 .music-audio{
-  width:100%;
-  height:32px;
+  display:none;
 }
 
 .new-cal-popover{
   position:fixed;
   left:36px;
-  top:52%;
+  top:60%;
   transform:translateY(-50%);
   z-index:220;
   width:274px;
@@ -2069,19 +2186,22 @@ body.theme-dark .taskpick .tasklist button.case-toggle-btn.is-autocap{
     min-height:92px;
     padding:7px 4px;
     font-size:9.5px;
+    top:62%;
+  }
+  .music-left-tag{
+    min-width:25px;
+    min-height:74px;
+    padding:7px 4px;
+    font-size:9.5px;
+    top:42%;
   }
   .new-cal-popover{
     left:30px;
+    top:62%;
   }
   .music-drawer{
-    top:58px;
-    right:12px;
-  }
-  .header-music-btn{
-    height:32px;
-    padding:0 10px;
-    font-size:11.5px;
-    border-radius:9px;
+    left:30px;
+    top:46%;
   }
   .cal-month-separator{
     padding:5px 8px;
@@ -2258,6 +2378,11 @@ body.theme-dark .taskpick .tasklist button.case-toggle-btn.is-autocap{
 </style>
 </head>
 <body>
+<button type="button" class="music-left-tag" id="musicRightTag" onclick="toggleMusicDrawer(event)" title="Free Streaming Music Player" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+  <span>Music</span>
+</button>
+
 <button type="button" class="new-cal-left-tag" id="newCalendarLeftTag" onclick="toggleNewCalPopover(event)" title="Choose number of workplan pages & add workplan" aria-expanded="false">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
   <span id="newCalendarLeftTagLabel">New Workplan</span>
@@ -2297,23 +2422,49 @@ body.theme-dark .taskpick .tasklist button.case-toggle-btn.is-autocap{
   <div class="music-drawer-header">
     <div>
       <div class="music-drawer-title">Free Stream Music</div>
-      <div class="music-drawer-sub">Search &amp; play tracks while working</div>
+      <div class="music-drawer-sub">YouTube &amp; Open Audio Streams</div>
     </div>
     <button type="button" class="btn-close-pop" onclick="closeMusicDrawer()" aria-label="Close music player">✕</button>
   </div>
 
   <form class="music-search-form" id="musicSearchForm">
-    <input type="text" class="music-search-input" id="musicSearchInput" placeholder="Search song, artist, mood..." required>
+    <input type="text" class="music-search-input" id="musicSearchInput" placeholder="Search YouTube songs, OPM, lofi..." required>
     <button type="submit" class="music-search-btn">Search</button>
   </form>
 
-  <div class="music-status" id="musicStatus">Type a keyword (e.g., lofi, chill, acoustic) and search.</div>
+  <div class="music-mini-player" aria-label="Minimalist Music Controls">
+    <div class="music-mini-controls">
+      <button type="button" class="music-mini-btn" id="musicPrevBtn" title="Previous Track" aria-label="Previous Track">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+      </button>
+      <button type="button" class="music-mini-btn is-primary" id="musicPlayPauseBtn" title="Play / Pause" aria-label="Play or Pause">
+        <svg id="musicPlayPauseIcon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+      </button>
+      <button type="button" class="music-mini-btn" id="musicNextBtn" title="Next Track" aria-label="Next Track">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+      </button>
+      <button type="button" class="music-mini-btn" id="musicMuteBtn" title="Mute / Unmute" aria-label="Mute or Unmute">
+        <svg id="musicMuteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+      </button>
+    </div>
+    <div class="music-mini-info">
+      <div class="music-now-playing" id="musicNowPlaying">No track selected</div>
+      <div class="music-mini-time" id="musicMiniTime">Ready to stream</div>
+    </div>
+  </div>
+
+  <div class="music-quick-tags" id="musicQuickTags">
+    <button type="button" class="music-tag-chip" data-q="lofi hip hop beats">Lofi</button>
+    <button type="button" class="music-tag-chip" data-q="OPM acoustic chill">OPM Chill</button>
+    <button type="button" class="music-tag-chip" data-q="instrumental focus music">Focus</button>
+    <button type="button" class="music-tag-chip" data-q="jazz cafe relaxing">Jazz</button>
+    <button type="button" class="music-tag-chip" data-q="pop hits 2026">Pop Hits</button>
+  </div>
+
+  <div class="music-status" id="musicStatus">Search any song, artist, or tap a tag above.</div>
   <ul class="music-results" id="musicResults"></ul>
 
-  <div class="music-player-box">
-    <div class="music-now-playing" id="musicNowPlaying">No track selected</div>
-    <audio class="music-audio" id="musicAudio" controls preload="none"></audio>
-  </div>
+  <audio class="music-audio" id="musicAudio" preload="none"></audio>
 </aside>
 
 <header>
@@ -2328,11 +2479,6 @@ body.theme-dark .taskpick .tasklist button.case-toggle-btn.is-autocap{
           <span class="header-slogan">Male Staff of HFG • Monthly Duty &amp; Task Planner</span>
         </div>
       </div>
-
-      <button type="button" class="header-music-btn" id="musicRightTag" onclick="toggleMusicDrawer(event)" title="Free Streaming Music Player" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-        <span>Music</span>
-      </button>
     </div>
 
     <div class="header-toolbar">
@@ -2695,15 +2841,79 @@ function closeMusicDrawer(){
   const statusEl = document.getElementById('musicStatus');
   const resultsEl = document.getElementById('musicResults');
   const nowPlayingEl = document.getElementById('musicNowPlaying');
+  const miniTimeEl = document.getElementById('musicMiniTime');
   const audioEl = document.getElementById('musicAudio');
   const tagEl = document.getElementById('musicRightTag');
+  const playPauseBtn = document.getElementById('musicPlayPauseBtn');
+  const playPauseIcon = document.getElementById('musicPlayPauseIcon');
+  const prevBtn = document.getElementById('musicPrevBtn');
+  const nextBtn = document.getElementById('musicNextBtn');
+  const muteBtn = document.getElementById('musicMuteBtn');
+  const muteIcon = document.getElementById('musicMuteIcon');
+  const quickTagsEl = document.getElementById('musicQuickTags');
   if(!form || !input || !statusEl || !resultsEl || !nowPlayingEl || !audioEl) return;
 
+  const PIPED_INSTANCES = [
+    'https://pipedapi.kavin.rocks',
+    'https://pipedapi.adminforge.de',
+    'https://api.piped.private.coffee',
+    'https://pipedapi.drgns.space'
+  ];
+  const INVIDIOUS_INSTANCES = [
+    'https://inv.nadeko.net',
+    'https://invidious.nerdvpn.de',
+    'https://yewtu.be'
+  ];
+
   let hostCache = 'https://discoveryprovider.audius.co';
+  let activePlaylist = [];
+  let currentTrackIndex = -1;
+
+  function formatDuration(sec){
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    if(!s) return '';
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return m + ':' + String(r).padStart(2, '0');
+  }
+
+  function updateMiniPlayIcon(isPlaying){
+    if(!playPauseIcon) return;
+    playPauseIcon.innerHTML = isPlaying
+      ? '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>'
+      : '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
+  }
+
+  function updateMiniMuteIcon(){
+    if(!muteIcon) return;
+    const muted = audioEl.muted || audioEl.volume === 0;
+    muteIcon.innerHTML = muted
+      ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>'
+      : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+  }
+
+  function highlightActiveRow(){
+    resultsEl.querySelectorAll('.music-item').forEach((li, idx) => {
+      li.classList.toggle('is-active', idx === currentTrackIndex);
+    });
+  }
+
+  async function fetchWithTimeout(url, ms = 5500){
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), ms);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(t);
+      return res;
+    } catch (err) {
+      clearTimeout(t);
+      throw err;
+    }
+  }
 
   async function getAudiusHost(){
     try {
-      const res = await fetch('https://api.audius.co');
+      const res = await fetchWithTimeout('https://api.audius.co', 4000);
       if(res.ok){
         const json = await res.json();
         if(Array.isArray(json.data) && json.data.length){
@@ -2714,97 +2924,292 @@ function closeMusicDrawer(){
     return hostCache;
   }
 
-  function playTrack(track){
-    const artistName = track.user?.name || track.artist || 'Artist';
-    const streamUrl = `${hostCache}/v1/tracks/${track.id}/stream?app_name=${APP_NAME}`;
-    nowPlayingEl.textContent = `${track.title} — ${artistName}`;
-    audioEl.src = streamUrl;
-    audioEl.play().catch(() => {
-      statusEl.textContent = 'Press Play inside the audio bar to start.';
-    });
-    localStorage.setItem('workplan-last-track', JSON.stringify({
-      id: track.id,
-      title: track.title,
-      artist: artistName
-    }));
+  async function searchPipedTracks(q){
+    for(const base of PIPED_INSTANCES){
+      try {
+        const res = await fetchWithTimeout(`${base}/search?q=${encodeURIComponent(q)}&filter=music_songs`, 5000);
+        if(!res.ok) continue;
+        const json = await res.json();
+        const items = Array.isArray(json.items) ? json.items : [];
+        const mapped = items
+          .filter(it => it && (it.url || '').includes('/watch?v='))
+          .slice(0, 14)
+          .map(it => {
+            const vid = (it.url.split('v=')[1] || '').split('&')[0];
+            return {
+              id: 'yt_' + vid,
+              videoId: vid,
+              source: 'youtube',
+              title: it.title || 'Untitled Track',
+              artist: it.uploaderName || 'YouTube Music',
+              duration: it.duration || 0
+            };
+          });
+        if(mapped.length) return mapped;
+      } catch {}
+    }
+    return [];
   }
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const q = input.value.trim();
-    if(!q) return;
+  async function searchInvidiousTracks(q){
+    for(const base of INVIDIOUS_INSTANCES){
+      try {
+        const res = await fetchWithTimeout(`${base}/api/v1/search?q=${encodeURIComponent(q)}&type=video`, 5000);
+        if(!res.ok) continue;
+        const items = await res.json();
+        if(!Array.isArray(items)) continue;
+        const mapped = items
+          .filter(it => it && it.videoId)
+          .slice(0, 12)
+          .map(it => ({
+            id: 'yt_' + it.videoId,
+            videoId: it.videoId,
+            source: 'youtube',
+            title: it.title || 'Untitled Track',
+            artist: it.author || 'YouTube Stream',
+            duration: it.lengthSeconds || 0
+          }));
+        if(mapped.length) return mapped;
+      } catch {}
+    }
+    return [];
+  }
 
-    statusEl.textContent = 'Searching tracks...';
-    resultsEl.innerHTML = '';
-
+  async function searchAudiusTracks(q){
     try {
       const host = await getAudiusHost();
-      const url = `${host}/v1/tracks/search?query=${encodeURIComponent(q)}&app_name=${APP_NAME}`;
-      const res = await fetch(url);
-      if(!res.ok) throw new Error('Search failed');
+      const res = await fetchWithTimeout(`${host}/v1/tracks/search?query=${encodeURIComponent(q)}&app_name=${APP_NAME}`, 5500);
+      if(!res.ok) return [];
       const json = await res.json();
-      const tracks = (json.data || []).slice(0, 10);
+      return (json.data || []).slice(0, 12).map(t => ({
+        id: String(t.id),
+        source: 'audius',
+        title: t.title || 'Untitled',
+        artist: t.user?.name || 'Audius Artist',
+        duration: t.duration || 0,
+        streamUrl: `${host}/v1/tracks/${t.id}/stream?app_name=${APP_NAME}`
+      }));
+    } catch {
+      return [];
+    }
+  }
 
-      if(!tracks.length){
-        statusEl.textContent = 'No tracks found. Try another search term.';
+  async function resolveYouTubeAudioStream(videoId){
+    for(const base of PIPED_INSTANCES){
+      try {
+        const res = await fetchWithTimeout(`${base}/streams/${encodeURIComponent(videoId)}`, 5500);
+        if(!res.ok) continue;
+        const data = await res.json();
+        const streams = Array.isArray(data.audioStreams) ? data.audioStreams : [];
+        const playable = streams
+          .filter(s => s && s.url && !s.videoOnly)
+          .sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
+        if(playable.length) return playable[0].url;
+      } catch {}
+    }
+    for(const base of INVIDIOUS_INSTANCES){
+      try {
+        const res = await fetchWithTimeout(`${base}/api/v1/videos/${encodeURIComponent(videoId)}`, 5500);
+        if(!res.ok) continue;
+        const data = await res.json();
+        const formats = Array.isArray(data.adaptiveFormats) ? data.adaptiveFormats : [];
+        const audioFmt = formats
+          .filter(f => f && f.url && String(f.type || '').startsWith('audio/'))
+          .sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
+        if(audioFmt.length) return audioFmt[0].url;
+      } catch {}
+    }
+    return '';
+  }
+
+  async function playTrack(track, index = -1){
+    if(index >= 0) currentTrackIndex = index;
+    highlightActiveRow();
+
+    const artistName = track.artist || 'Artist';
+    nowPlayingEl.textContent = `${track.title} — ${artistName}`;
+    if(miniTimeEl) miniTimeEl.textContent = 'Connecting stream...';
+
+    let finalUrl = track.streamUrl || '';
+    if(track.source === 'youtube' && track.videoId){
+      finalUrl = await resolveYouTubeAudioStream(track.videoId);
+    }
+
+    if(!finalUrl){
+      if(miniTimeEl) miniTimeEl.textContent = 'Stream unavailable, trying next...';
+      statusEl.textContent = 'Stream blocked on this node. Pick another track or retry.';
+      return;
+    }
+
+    audioEl.src = finalUrl;
+    audioEl.play().catch(() => {
+      if(miniTimeEl) miniTimeEl.textContent = 'Tap Play button to start';
+    });
+
+    if(track.source === 'audius'){
+      localStorage.setItem('workplan-last-track', JSON.stringify({
+        id: track.id,
+        title: track.title,
+        artist: artistName,
+        streamUrl: finalUrl
+      }));
+    }
+  }
+
+  async function runMusicSearch(q){
+    if(!q) return;
+    statusEl.textContent = 'Searching YouTube & open music streams...';
+    resultsEl.innerHTML = '';
+
+    const [ytPiped, audiusList] = await Promise.all([
+      searchPipedTracks(q),
+      searchAudiusTracks(q)
+    ]);
+
+    let ytList = ytPiped;
+    if(!ytList.length){
+      ytList = await searchInvidiousTracks(q);
+    }
+
+    const combined = [];
+    const maxLen = Math.max(ytList.length, audiusList.length);
+    for(let i = 0; i < maxLen; i++){
+      if(ytList[i]) combined.push(ytList[i]);
+      if(audiusList[i]) combined.push(audiusList[i]);
+    }
+
+    activePlaylist = combined.slice(0, 18);
+    currentTrackIndex = -1;
+
+    if(!activePlaylist.length){
+      statusEl.textContent = 'No streams found. Try another song or artist.';
+      return;
+    }
+
+    statusEl.textContent = `Found ${activePlaylist.length} playable stream(s):`;
+    activePlaylist.forEach((track, idx) => {
+      const li = document.createElement('li');
+      li.className = 'music-item';
+
+      const meta = document.createElement('div');
+      meta.className = 'music-item-meta';
+
+      const tEl = document.createElement('span');
+      tEl.className = 'music-item-title';
+      tEl.textContent = track.title;
+
+      const dur = formatDuration(track.duration);
+      const srcBadge = track.source === 'youtube' ? 'YT' : 'Stream';
+      const aEl = document.createElement('span');
+      aEl.className = 'music-item-artist';
+      aEl.textContent = `${srcBadge} • ${track.artist}${dur ? ' • ' + dur : ''}`;
+
+      meta.append(tEl, aEl);
+
+      const playBtn = document.createElement('button');
+      playBtn.type = 'button';
+      playBtn.className = 'music-play-btn';
+      playBtn.textContent = 'Play';
+      playBtn.onclick = () => playTrack(track, idx);
+
+      li.append(meta, playBtn);
+      resultsEl.append(li);
+    });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    runMusicSearch(input.value.trim());
+  });
+
+  if(quickTagsEl){
+    quickTagsEl.addEventListener('click', (e) => {
+      const chip = e.target.closest('.music-tag-chip');
+      if(!chip) return;
+      const q = chip.dataset.q || chip.textContent.trim();
+      input.value = q;
+      runMusicSearch(q);
+    });
+  }
+
+  if(playPauseBtn){
+    playPauseBtn.addEventListener('click', () => {
+      if(!audioEl.src){
+        if(activePlaylist.length){
+          playTrack(activePlaylist[0], 0);
+        } else {
+          input.value = 'lofi chill beats';
+          runMusicSearch('lofi chill beats');
+        }
         return;
       }
+      if(audioEl.paused){
+        audioEl.play().catch(() => {});
+      } else {
+        audioEl.pause();
+      }
+    });
+  }
 
-      statusEl.textContent = `Found ${tracks.length} track(s):`;
-      tracks.forEach((track) => {
-        const li = document.createElement('li');
-        li.className = 'music-item';
+  if(prevBtn){
+    prevBtn.addEventListener('click', () => {
+      if(!activePlaylist.length) return;
+      const prevIdx = currentTrackIndex > 0 ? currentTrackIndex - 1 : activePlaylist.length - 1;
+      playTrack(activePlaylist[prevIdx], prevIdx);
+    });
+  }
 
-        const meta = document.createElement('div');
-        meta.className = 'music-item-meta';
+  if(nextBtn){
+    nextBtn.addEventListener('click', () => {
+      if(!activePlaylist.length) return;
+      const nextIdx = (currentTrackIndex + 1) % activePlaylist.length;
+      playTrack(activePlaylist[nextIdx], nextIdx);
+    });
+  }
 
-        const tEl = document.createElement('span');
-        tEl.className = 'music-item-title';
-        tEl.textContent = track.title || 'Untitled';
-
-        const aEl = document.createElement('span');
-        aEl.className = 'music-item-artist';
-        aEl.textContent = track.user?.name || 'Unknown Artist';
-
-        meta.append(tEl, aEl);
-
-        const playBtn = document.createElement('button');
-        playBtn.type = 'button';
-        playBtn.className = 'music-play-btn';
-        playBtn.textContent = 'Play';
-        playBtn.onclick = () => playTrack(track);
-
-        li.append(meta, playBtn);
-        resultsEl.append(li);
-      });
-    } catch {
-      statusEl.textContent = 'Unable to search tracks right now.';
-    }
-  });
+  if(muteBtn){
+    muteBtn.addEventListener('click', () => {
+      audioEl.muted = !audioEl.muted;
+      updateMiniMuteIcon();
+    });
+  }
 
   audioEl.addEventListener('play', () => {
     if(tagEl) tagEl.classList.add('is-playing');
+    updateMiniPlayIcon(true);
+    if(miniTimeEl) miniTimeEl.textContent = 'Playing stream...';
   });
   audioEl.addEventListener('pause', () => {
     if(tagEl) tagEl.classList.remove('is-playing');
+    updateMiniPlayIcon(false);
+    if(miniTimeEl && audioEl.src) miniTimeEl.textContent = 'Paused';
+  });
+  audioEl.addEventListener('timeupdate', () => {
+    if(!miniTimeEl) return;
+    const cur = formatDuration(audioEl.currentTime);
+    const tot = Number.isFinite(audioEl.duration) ? formatDuration(audioEl.duration) : '';
+    if(cur) miniTimeEl.textContent = tot ? `${cur} / ${tot}` : `${cur} • Live Stream`;
   });
   audioEl.addEventListener('ended', () => {
     if(tagEl) tagEl.classList.remove('is-playing');
+    updateMiniPlayIcon(false);
+    if(activePlaylist.length){
+      const nextIdx = (currentTrackIndex + 1) % activePlaylist.length;
+      playTrack(activePlaylist[nextIdx], nextIdx);
+    }
   });
-  audioEl.addEventListener('volumechange', () => {
-    localStorage.setItem('workplan-music-volume', String(audioEl.volume));
+  audioEl.addEventListener('error', () => {
+    updateMiniPlayIcon(false);
+    if(miniTimeEl) miniTimeEl.textContent = 'Stream error — try next track';
   });
-
-  const savedVol = parseFloat(localStorage.getItem('workplan-music-volume') || '1');
-  if(!Number.isNaN(savedVol) && savedVol >= 0 && savedVol <= 1){
-    audioEl.volume = savedVol;
-  }
 
   const savedTrack = readJSON('workplan-last-track', null);
   if(savedTrack && savedTrack.id && savedTrack.title){
     nowPlayingEl.textContent = `${savedTrack.title} — ${savedTrack.artist || 'Artist'}`;
-    audioEl.src = `${hostCache}/v1/tracks/${savedTrack.id}/stream?app_name=${APP_NAME}`;
+    audioEl.src = savedTrack.streamUrl || `${hostCache}/v1/tracks/${savedTrack.id}/stream?app_name=${APP_NAME}`;
+    if(miniTimeEl) miniTimeEl.textContent = 'Saved track ready';
   }
+  updateMiniMuteIcon();
 })();
 
 function selectPageCount(count){
