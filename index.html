@@ -79,7 +79,7 @@ body.theme-dark{
   --shadow-lg:0 24px 50px rgba(0,0,0,0.72);
 }
 
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
   margin:0;
   font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
@@ -97,7 +97,7 @@ body.theme-dark{
 .new-cal-left-tag{
   position:fixed;
   left:0;
-  top:60%;
+  top:52%;
   transform:translateY(-50%);
   z-index:190;
   writing-mode:vertical-rl;
@@ -142,314 +142,10 @@ body.theme-dark .new-cal-left-tag{
   height:12px;
 }
 
-.music-left-tag{
-  position:fixed;
-  left:0;
-  top:42%;
-  transform:translateY(-50%);
-  z-index:190;
-  writing-mode:vertical-rl;
-  text-orientation:mixed;
-  width:auto;
-  height:auto;
-  min-width:30px;
-  min-height:82px;
-  padding:10px 5px;
-  border-radius:0 14px 14px 0;
-  border:1px solid rgba(59,130,246,0.36);
-  border-left:0;
-  background:linear-gradient(180deg,var(--surface-elevated) 0%,var(--accent-soft) 100%);
-  color:var(--ink);
-  font-size:10.5px;
-  font-weight:700;
-  letter-spacing:0.05em;
-  box-shadow:4px 8px 22px rgba(15,23,42,0.16),inset 0 1px 0 rgba(255,255,255,0.45);
-  gap:5px;
-  will-change:transform;
-}
-body.theme-dark .music-left-tag{
-  background:linear-gradient(180deg,#151e30 0%,#18294a 100%);
-  border-color:rgba(96,165,250,0.35);
-  box-shadow:4px 10px 24px rgba(2,6,23,0.6),inset 0 1px 0 rgba(255,255,255,0.12);
-}
-.music-left-tag:hover{
-  background:linear-gradient(180deg,#3b82f6 0%,#4f46e5 100%);
-  border-color:rgba(147,197,253,0.6);
-  color:#ffffff;
-  transform:translateY(-50%) translateX(2px);
-  box-shadow:6px 10px 26px rgba(37,99,235,0.38),inset 0 1px 0 rgba(255,255,255,0.35);
-}
-.music-left-tag.is-open,
-.music-left-tag.is-playing{
-  background:linear-gradient(180deg,#2563eb 0%,#4f46e5 100%);
-  border-color:rgba(147,197,253,0.65);
-  color:#ffffff;
-  box-shadow:5px 8px 24px rgba(79,70,229,0.35),inset 0 1px 0 rgba(255,255,255,0.3);
-}
-.music-left-tag svg{
-  width:12px;
-  height:12px;
-}
-
-.music-drawer{
-  position:fixed;
-  left:36px;
-  top:42%;
-  transform:translateY(-50%);
-  z-index:220;
-  width:326px;
-  max-width:calc(100vw - 80px);
-  max-height:78vh;
-  background:var(--surface-elevated);
-  border:1px solid var(--line-strong);
-  border-radius:16px;
-  box-shadow:var(--shadow-lg);
-  padding:14px;
-  display:none;
-  flex-direction:column;
-  gap:9px;
-}
-.music-drawer.open{
-  display:flex;
-}
-.music-drawer-header{
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:8px;
-}
-.music-drawer-title{
-  font-size:13px;
-  font-weight:700;
-  color:var(--ink);
-  letter-spacing:-0.01em;
-}
-.music-drawer-sub{
-  font-size:11px;
-  color:var(--muted);
-  margin-top:2px;
-}
-.music-search-form{
-  display:flex;
-  gap:6px;
-}
-.music-search-input{
-  flex:1 1 auto;
-  min-width:0;
-  height:34px;
-  padding:0 10px;
-  border:1px solid var(--line-strong);
-  border-radius:9px;
-  background:var(--surface);
-  color:var(--ink);
-  font-size:12px;
-  outline:none;
-}
-.music-search-input:focus{
-  border-color:var(--accent);
-  box-shadow:0 0 0 3px rgba(37,99,235,0.15);
-}
-.music-search-btn{
-  height:34px;
-  padding:0 11px;
-  border-radius:9px;
-  font-size:11.5px;
-  background:linear-gradient(135deg,#2563eb 0%,#4f46e5 100%);
-  border-color:transparent;
-  color:#ffffff;
-  box-shadow:none;
-}
-.music-search-btn:hover{
-  transform:none;
-  box-shadow:none;
-  opacity:0.94;
-}
-.music-mini-player{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  padding:7px 9px;
-  border-radius:10px;
-  background:var(--surface-subtle);
-  border:1px solid var(--line);
-  transition:background .16s ease,border-color .16s ease;
-}
-body.theme-dark .music-mini-player{
-  background:rgba(21,30,48,0.92);
-  border-color:var(--line-strong);
-}
-.music-mini-controls{
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  flex-shrink:0;
-}
-.music-mini-btn{
-  width:28px;
-  height:28px;
-  min-width:28px;
-  padding:0;
-  border-radius:8px;
-  background:var(--surface-elevated);
-  border:1px solid var(--line-strong);
-  color:var(--ink);
-  box-shadow:var(--shadow-xs);
-  transition:background .14s ease,color .14s ease,border-color .14s ease;
-}
-.music-mini-btn:hover{
-  background:var(--accent-soft);
-  border-color:var(--accent);
-  color:var(--accent);
-  transform:none;
-  box-shadow:none;
-}
-.music-mini-btn.is-primary{
-  width:32px;
-  height:32px;
-  min-width:32px;
-  border-radius:9px;
-  background:var(--accent);
-  border-color:transparent;
-  color:#ffffff;
-}
-.music-mini-btn.is-primary:hover{
-  background:var(--accent-hover);
-  color:#ffffff;
-}
-.music-mini-btn svg{
-  width:13px;
-  height:13px;
-}
-.music-mini-info{
-  min-width:0;
-  flex:1 1 auto;
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-}
-.music-now-playing{
-  font-size:11.5px;
-  font-weight:700;
-  color:var(--ink);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.music-mini-time{
-  font-size:10px;
-  font-weight:600;
-  color:var(--muted);
-  font-variant-numeric:tabular-nums;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.music-quick-tags{
-  display:flex;
-  align-items:center;
-  gap:5px;
-  overflow-x:auto;
-  padding-bottom:2px;
-  scrollbar-width:none;
-}
-.music-quick-tags::-webkit-scrollbar{display:none}
-.music-tag-chip{
-  height:23px;
-  padding:0 8px;
-  border-radius:999px;
-  background:var(--surface-subtle);
-  border:1px solid var(--line);
-  color:var(--ink-secondary);
-  font-size:10px;
-  font-weight:650;
-  flex-shrink:0;
-  box-shadow:none;
-}
-.music-tag-chip:hover{
-  background:var(--accent-soft);
-  border-color:var(--accent);
-  color:var(--accent);
-  transform:none;
-  box-shadow:none;
-}
-.music-status{
-  font-size:11px;
-  color:var(--muted);
-  line-height:1.3;
-}
-.music-results{
-  list-style:none;
-  margin:0;
-  padding:0;
-  overflow-y:auto;
-  max-height:210px;
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-}
-.music-item{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  padding:7px 9px;
-  border-radius:9px;
-  background:var(--surface-subtle);
-  border:1px solid var(--line);
-  transition:border-color .12s ease,background .12s ease;
-}
-.music-item.is-active{
-  border-color:var(--accent);
-  background:var(--accent-soft);
-}
-.music-item-meta{
-  min-width:0;
-  flex:1 1 auto;
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-}
-.music-item-title{
-  font-size:11.5px;
-  font-weight:650;
-  color:var(--ink);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.music-item-artist{
-  font-size:10.5px;
-  color:var(--muted);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.music-play-btn{
-  height:26px;
-  padding:0 9px;
-  border-radius:7px;
-  background:var(--accent);
-  border-color:transparent;
-  color:#ffffff;
-  font-size:11px;
-  font-weight:650;
-  flex-shrink:0;
-  box-shadow:none;
-}
-.music-play-btn:hover{
-  transform:none;
-  box-shadow:none;
-  background:var(--accent-hover);
-}
-.music-audio{
-  display:none;
-}
-
 .new-cal-popover{
   position:fixed;
   left:36px;
-  top:60%;
+  top:52%;
   transform:translateY(-50%);
   z-index:220;
   width:274px;
@@ -2186,22 +1882,9 @@ body.theme-dark .taskpick .tasklist button.case-toggle-btn.is-autocap{
     min-height:92px;
     padding:7px 4px;
     font-size:9.5px;
-    top:62%;
-  }
-  .music-left-tag{
-    min-width:25px;
-    min-height:74px;
-    padding:7px 4px;
-    font-size:9.5px;
-    top:42%;
   }
   .new-cal-popover{
     left:30px;
-    top:62%;
-  }
-  .music-drawer{
-    left:30px;
-    top:46%;
   }
   .cal-month-separator{
     padding:5px 8px;
@@ -2378,11 +2061,6 @@ body.theme-dark .taskpick .tasklist button.case-toggle-btn.is-autocap{
 </style>
 </head>
 <body>
-<button type="button" class="music-left-tag" id="musicRightTag" onclick="toggleMusicDrawer(event)" title="Free Streaming Music Player" aria-expanded="false">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-  <span>Music</span>
-</button>
-
 <button type="button" class="new-cal-left-tag" id="newCalendarLeftTag" onclick="toggleNewCalPopover(event)" title="Choose number of workplan pages & add workplan" aria-expanded="false">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
   <span id="newCalendarLeftTagLabel">New Workplan</span>
@@ -2417,55 +2095,6 @@ body.theme-dark .taskpick .tasklist button.case-toggle-btn.is-autocap{
     <span id="createCalBtnLabel">Create 2 Workplans</span>
   </button>
 </div>
-
-<aside class="music-drawer" id="musicDrawer" role="dialog" aria-label="Minimalist Free Music Player" onclick="event.stopPropagation()">
-  <div class="music-drawer-header">
-    <div>
-      <div class="music-drawer-title">Free Stream Music</div>
-      <div class="music-drawer-sub">YouTube &amp; Open Audio Streams</div>
-    </div>
-    <button type="button" class="btn-close-pop" onclick="closeMusicDrawer()" aria-label="Close music player">✕</button>
-  </div>
-
-  <form class="music-search-form" id="musicSearchForm">
-    <input type="text" class="music-search-input" id="musicSearchInput" placeholder="Search YouTube songs, OPM, lofi..." required>
-    <button type="submit" class="music-search-btn">Search</button>
-  </form>
-
-  <div class="music-mini-player" aria-label="Minimalist Music Controls">
-    <div class="music-mini-controls">
-      <button type="button" class="music-mini-btn" id="musicPrevBtn" title="Previous Track" aria-label="Previous Track">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
-      </button>
-      <button type="button" class="music-mini-btn is-primary" id="musicPlayPauseBtn" title="Play / Pause" aria-label="Play or Pause">
-        <svg id="musicPlayPauseIcon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-      </button>
-      <button type="button" class="music-mini-btn" id="musicNextBtn" title="Next Track" aria-label="Next Track">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
-      </button>
-      <button type="button" class="music-mini-btn" id="musicMuteBtn" title="Mute / Unmute" aria-label="Mute or Unmute">
-        <svg id="musicMuteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-      </button>
-    </div>
-    <div class="music-mini-info">
-      <div class="music-now-playing" id="musicNowPlaying">No track selected</div>
-      <div class="music-mini-time" id="musicMiniTime">Ready to stream</div>
-    </div>
-  </div>
-
-  <div class="music-quick-tags" id="musicQuickTags">
-    <button type="button" class="music-tag-chip" data-q="lofi hip hop beats">Lofi</button>
-    <button type="button" class="music-tag-chip" data-q="OPM acoustic chill">OPM Chill</button>
-    <button type="button" class="music-tag-chip" data-q="instrumental focus music">Focus</button>
-    <button type="button" class="music-tag-chip" data-q="jazz cafe relaxing">Jazz</button>
-    <button type="button" class="music-tag-chip" data-q="pop hits 2026">Pop Hits</button>
-  </div>
-
-  <div class="music-status" id="musicStatus">Search any song, artist, or tap a tag above.</div>
-  <ul class="music-results" id="musicResults"></ul>
-
-  <audio class="music-audio" id="musicAudio" preload="none"></audio>
-</aside>
 
 <header>
   <div class="header-top-row">
@@ -2671,6 +2300,14 @@ body.theme-dark .taskpick .tasklist button.case-toggle-btn.is-autocap{
 
 <script>
 const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const dowNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const shiftChoices=[
+  {val:'', label:'NONE'},
+  {val:'DAYOFF', label:'DAYOFF'},
+  {val:'MORNING SHIFT (7AM-4PM)', label:'MORNING SHIFT (7AM-4PM)'},
+  {val:'SWING SHIFT (3PM-12MN)', label:'SWING SHIFT (3PM-12MN)'},
+  {val:'STRAIGHT-DUTY (7AM-12MN)', label:'STRAIGHT-DUTY (7AM-12MN)'}
+];
 const taskOptions=[
   'Roving and monitoring the assigned area',
   'Inspecting facilities',
@@ -2707,624 +2344,228 @@ const taskOptions=[
   'IT & Network Support',
   'Technical Support',
 ];
+const taskOptionsLowerSet=new Set(taskOptions.map(t=>t.toLowerCase()));
 
-let totalCalendarPages = 1;
-let pendingPageCount = 2;
+let totalCalendarPages=1;
+let pendingPageCount=2;
+let currentPreviewZoom='fit';
+let currentPreviewViewport='desktop';
 
-function readJSON(k, fallback){
-  try {
-    const raw = localStorage.getItem(k);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
+function escapeHTML(str){
+  return String(str??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function readJSON(k,fallback){
+  try{
+    const raw=localStorage.getItem(k);
+    return raw?JSON.parse(raw):fallback;
+  }catch{
     return fallback;
   }
 }
 
 function closeAllOpenPickers(){
-  document.querySelectorAll('.taskpick.dropdown-open, .shift-pick.dropdown-open').forEach(p => {
-    p.classList.remove('dropdown-open', 'align-left-edge');
+  document.querySelectorAll('.taskpick.dropdown-open, .shift-pick.dropdown-open').forEach(p=>{
+    p.classList.remove('dropdown-open','align-left-edge');
     p.closest('.day')?.classList.remove('dropdown-open');
-    const tl = p.querySelector('.tasklist');
+    const tl=p.querySelector('.tasklist');
     if(tl){
-      tl.style.display = 'none';
-      tl.style.transform = '';
+      tl.style.display='none';
+      tl.style.transform='';
     }
-    const sm = p.querySelector('.shift-menu');
-    if(sm) sm.style.display = 'none';
+    const sm=p.querySelector('.shift-menu');
+    if(sm) sm.style.display='none';
   });
 }
 
 function syncThemeUI(){
-  const isDark = document.body.classList.contains('theme-dark');
-  const iconEl = document.getElementById('themeToggleIcon');
-  const labelEl = document.getElementById('themeToggleLabel');
+  const isDark=document.body.classList.contains('theme-dark');
+  const iconEl=document.getElementById('themeToggleIcon');
+  const labelEl=document.getElementById('themeToggleLabel');
   if(iconEl){
-    iconEl.innerHTML = isDark
-      ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
-      : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+    iconEl.innerHTML=isDark
+      ?'<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+      :'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
   }
-  if(labelEl) labelEl.textContent = isDark ? 'Light' : 'Dark';
+  if(labelEl) labelEl.textContent=isDark?'Light':'Dark';
 }
 
 function toggleThemeMode(){
   document.body.classList.toggle('theme-dark');
-  const isDark = document.body.classList.contains('theme-dark');
-  localStorage.setItem('workplan-theme', isDark ? 'dark' : 'light');
+  const isDark=document.body.classList.contains('theme-dark');
+  localStorage.setItem('workplan-theme',isDark?'dark':'light');
   syncThemeUI();
 }
 
 (function initTheme(){
-  const savedTheme = localStorage.getItem('workplan-theme');
-  document.body.classList.toggle('theme-dark', savedTheme === 'dark');
+  const savedTheme=localStorage.getItem('workplan-theme');
+  document.body.classList.toggle('theme-dark',savedTheme==='dark');
   syncThemeUI();
 })();
 
 function syncPageSelectorUI(){
-  const valEl = document.getElementById('selectedPageCountVal');
-  const btnLbl = document.getElementById('createCalBtnLabel');
-  const tagEl = document.getElementById('newCalendarLeftTag');
-  const tagLbl = document.getElementById('newCalendarLeftTagLabel');
+  const valEl=document.getElementById('selectedPageCountVal');
+  const btnLbl=document.getElementById('createCalBtnLabel');
+  const tagEl=document.getElementById('newCalendarLeftTag');
+  const tagLbl=document.getElementById('newCalendarLeftTagLabel');
 
-  if(valEl) valEl.textContent = String(pendingPageCount);
+  if(valEl) valEl.textContent=String(pendingPageCount);
   if(btnLbl){
-    btnLbl.textContent = pendingPageCount === 1
-      ? 'Use 1 Workplan Page'
-      : 'Create ' + pendingPageCount + ' Workplans';
+    btnLbl.textContent=pendingPageCount===1
+      ?'Use 1 Workplan Page'
+      :'Create '+pendingPageCount+' Workplans';
   }
-  document.querySelectorAll('#pageCountPills .page-count-pill').forEach(btn => {
-    btn.classList.toggle('active', Number(btn.dataset.pages) === pendingPageCount);
+  document.querySelectorAll('#pageCountPills .page-count-pill').forEach(btn=>{
+    btn.classList.toggle('active',Number(btn.dataset.pages)===pendingPageCount);
   });
   if(tagEl){
-    tagEl.classList.toggle('is-active', totalCalendarPages > 1);
+    tagEl.classList.toggle('is-active',totalCalendarPages>1);
   }
   if(tagLbl){
-    tagLbl.textContent = totalCalendarPages > 1
-      ? totalCalendarPages + ' Workplans'
-      : 'New Workplan';
+    tagLbl.textContent=totalCalendarPages>1
+      ?totalCalendarPages+' Workplans'
+      :'New Workplan';
   }
   syncWp1BarVisibility();
 }
 
 function toggleNewCalPopover(e){
   if(e) e.stopPropagation();
-  closeMusicDrawer();
-  const pop = document.getElementById('newCalPopover');
-  const tag = document.getElementById('newCalendarLeftTag');
+  const pop=document.getElementById('newCalPopover');
+  const tag=document.getElementById('newCalendarLeftTag');
   if(!pop) return;
-  const willOpen = !pop.classList.contains('open');
+  const willOpen=!pop.classList.contains('open');
   if(willOpen){
-    pendingPageCount = Math.max(2, totalCalendarPages || 2);
+    pendingPageCount=Math.max(2,totalCalendarPages||2);
     syncPageSelectorUI();
     pop.classList.add('open');
-    if(tag) tag.setAttribute('aria-expanded', 'true');
-  } else {
+    if(tag) tag.setAttribute('aria-expanded','true');
+  }else{
     pop.classList.remove('open');
-    if(tag) tag.setAttribute('aria-expanded', 'false');
+    if(tag) tag.setAttribute('aria-expanded','false');
   }
 }
 
 function closeNewCalPopover(){
-  const pop = document.getElementById('newCalPopover');
-  const tag = document.getElementById('newCalendarLeftTag');
+  const pop=document.getElementById('newCalPopover');
+  const tag=document.getElementById('newCalendarLeftTag');
   if(pop) pop.classList.remove('open');
-  if(tag) tag.setAttribute('aria-expanded', 'false');
+  if(tag) tag.setAttribute('aria-expanded','false');
 }
-
-function toggleMusicDrawer(e){
-  if(e) e.stopPropagation();
-  closeNewCalPopover();
-  const drawer = document.getElementById('musicDrawer');
-  const tag = document.getElementById('musicRightTag');
-  if(!drawer) return;
-  const willOpen = !drawer.classList.contains('open');
-  drawer.classList.toggle('open', willOpen);
-  if(tag){
-    tag.classList.toggle('is-open', willOpen);
-    tag.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-  }
-}
-
-function closeMusicDrawer(){
-  const drawer = document.getElementById('musicDrawer');
-  const tag = document.getElementById('musicRightTag');
-  if(drawer) drawer.classList.remove('open');
-  if(tag){
-    tag.classList.remove('is-open');
-    tag.setAttribute('aria-expanded', 'false');
-  }
-}
-
-(function initFreeMusicPlayer(){
-  const APP_NAME = 'workplan_music_player';
-  const form = document.getElementById('musicSearchForm');
-  const input = document.getElementById('musicSearchInput');
-  const statusEl = document.getElementById('musicStatus');
-  const resultsEl = document.getElementById('musicResults');
-  const nowPlayingEl = document.getElementById('musicNowPlaying');
-  const miniTimeEl = document.getElementById('musicMiniTime');
-  const audioEl = document.getElementById('musicAudio');
-  const tagEl = document.getElementById('musicRightTag');
-  const playPauseBtn = document.getElementById('musicPlayPauseBtn');
-  const playPauseIcon = document.getElementById('musicPlayPauseIcon');
-  const prevBtn = document.getElementById('musicPrevBtn');
-  const nextBtn = document.getElementById('musicNextBtn');
-  const muteBtn = document.getElementById('musicMuteBtn');
-  const muteIcon = document.getElementById('musicMuteIcon');
-  const quickTagsEl = document.getElementById('musicQuickTags');
-  if(!form || !input || !statusEl || !resultsEl || !nowPlayingEl || !audioEl) return;
-
-  const PIPED_INSTANCES = [
-    'https://pipedapi.kavin.rocks',
-    'https://pipedapi.adminforge.de',
-    'https://api.piped.private.coffee',
-    'https://pipedapi.drgns.space'
-  ];
-  const INVIDIOUS_INSTANCES = [
-    'https://inv.nadeko.net',
-    'https://invidious.nerdvpn.de',
-    'https://yewtu.be'
-  ];
-
-  let hostCache = 'https://discoveryprovider.audius.co';
-  let activePlaylist = [];
-  let currentTrackIndex = -1;
-
-  function formatDuration(sec){
-    const s = Math.max(0, Math.floor(Number(sec) || 0));
-    if(!s) return '';
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return m + ':' + String(r).padStart(2, '0');
-  }
-
-  function updateMiniPlayIcon(isPlaying){
-    if(!playPauseIcon) return;
-    playPauseIcon.innerHTML = isPlaying
-      ? '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>'
-      : '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
-  }
-
-  function updateMiniMuteIcon(){
-    if(!muteIcon) return;
-    const muted = audioEl.muted || audioEl.volume === 0;
-    muteIcon.innerHTML = muted
-      ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>'
-      : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
-  }
-
-  function highlightActiveRow(){
-    resultsEl.querySelectorAll('.music-item').forEach((li, idx) => {
-      li.classList.toggle('is-active', idx === currentTrackIndex);
-    });
-  }
-
-  async function fetchWithTimeout(url, ms = 5500){
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), ms);
-    try {
-      const res = await fetch(url, { signal: ctrl.signal });
-      clearTimeout(t);
-      return res;
-    } catch (err) {
-      clearTimeout(t);
-      throw err;
-    }
-  }
-
-  async function getAudiusHost(){
-    try {
-      const res = await fetchWithTimeout('https://api.audius.co', 4000);
-      if(res.ok){
-        const json = await res.json();
-        if(Array.isArray(json.data) && json.data.length){
-          hostCache = json.data[0];
-        }
-      }
-    } catch {}
-    return hostCache;
-  }
-
-  async function searchPipedTracks(q){
-    for(const base of PIPED_INSTANCES){
-      try {
-        const res = await fetchWithTimeout(`${base}/search?q=${encodeURIComponent(q)}&filter=music_songs`, 5000);
-        if(!res.ok) continue;
-        const json = await res.json();
-        const items = Array.isArray(json.items) ? json.items : [];
-        const mapped = items
-          .filter(it => it && (it.url || '').includes('/watch?v='))
-          .slice(0, 14)
-          .map(it => {
-            const vid = (it.url.split('v=')[1] || '').split('&')[0];
-            return {
-              id: 'yt_' + vid,
-              videoId: vid,
-              source: 'youtube',
-              title: it.title || 'Untitled Track',
-              artist: it.uploaderName || 'YouTube Music',
-              duration: it.duration || 0
-            };
-          });
-        if(mapped.length) return mapped;
-      } catch {}
-    }
-    return [];
-  }
-
-  async function searchInvidiousTracks(q){
-    for(const base of INVIDIOUS_INSTANCES){
-      try {
-        const res = await fetchWithTimeout(`${base}/api/v1/search?q=${encodeURIComponent(q)}&type=video`, 5000);
-        if(!res.ok) continue;
-        const items = await res.json();
-        if(!Array.isArray(items)) continue;
-        const mapped = items
-          .filter(it => it && it.videoId)
-          .slice(0, 12)
-          .map(it => ({
-            id: 'yt_' + it.videoId,
-            videoId: it.videoId,
-            source: 'youtube',
-            title: it.title || 'Untitled Track',
-            artist: it.author || 'YouTube Stream',
-            duration: it.lengthSeconds || 0
-          }));
-        if(mapped.length) return mapped;
-      } catch {}
-    }
-    return [];
-  }
-
-  async function searchAudiusTracks(q){
-    try {
-      const host = await getAudiusHost();
-      const res = await fetchWithTimeout(`${host}/v1/tracks/search?query=${encodeURIComponent(q)}&app_name=${APP_NAME}`, 5500);
-      if(!res.ok) return [];
-      const json = await res.json();
-      return (json.data || []).slice(0, 12).map(t => ({
-        id: String(t.id),
-        source: 'audius',
-        title: t.title || 'Untitled',
-        artist: t.user?.name || 'Audius Artist',
-        duration: t.duration || 0,
-        streamUrl: `${host}/v1/tracks/${t.id}/stream?app_name=${APP_NAME}`
-      }));
-    } catch {
-      return [];
-    }
-  }
-
-  async function resolveYouTubeAudioStream(videoId){
-    for(const base of PIPED_INSTANCES){
-      try {
-        const res = await fetchWithTimeout(`${base}/streams/${encodeURIComponent(videoId)}`, 5500);
-        if(!res.ok) continue;
-        const data = await res.json();
-        const streams = Array.isArray(data.audioStreams) ? data.audioStreams : [];
-        const playable = streams
-          .filter(s => s && s.url && !s.videoOnly)
-          .sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
-        if(playable.length) return playable[0].url;
-      } catch {}
-    }
-    for(const base of INVIDIOUS_INSTANCES){
-      try {
-        const res = await fetchWithTimeout(`${base}/api/v1/videos/${encodeURIComponent(videoId)}`, 5500);
-        if(!res.ok) continue;
-        const data = await res.json();
-        const formats = Array.isArray(data.adaptiveFormats) ? data.adaptiveFormats : [];
-        const audioFmt = formats
-          .filter(f => f && f.url && String(f.type || '').startsWith('audio/'))
-          .sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
-        if(audioFmt.length) return audioFmt[0].url;
-      } catch {}
-    }
-    return '';
-  }
-
-  async function playTrack(track, index = -1){
-    if(index >= 0) currentTrackIndex = index;
-    highlightActiveRow();
-
-    const artistName = track.artist || 'Artist';
-    nowPlayingEl.textContent = `${track.title} — ${artistName}`;
-    if(miniTimeEl) miniTimeEl.textContent = 'Connecting stream...';
-
-    let finalUrl = track.streamUrl || '';
-    if(track.source === 'youtube' && track.videoId){
-      finalUrl = await resolveYouTubeAudioStream(track.videoId);
-    }
-
-    if(!finalUrl){
-      if(miniTimeEl) miniTimeEl.textContent = 'Stream unavailable, trying next...';
-      statusEl.textContent = 'Stream blocked on this node. Pick another track or retry.';
-      return;
-    }
-
-    audioEl.src = finalUrl;
-    audioEl.play().catch(() => {
-      if(miniTimeEl) miniTimeEl.textContent = 'Tap Play button to start';
-    });
-
-    if(track.source === 'audius'){
-      localStorage.setItem('workplan-last-track', JSON.stringify({
-        id: track.id,
-        title: track.title,
-        artist: artistName,
-        streamUrl: finalUrl
-      }));
-    }
-  }
-
-  async function runMusicSearch(q){
-    if(!q) return;
-    statusEl.textContent = 'Searching YouTube & open music streams...';
-    resultsEl.innerHTML = '';
-
-    const [ytPiped, audiusList] = await Promise.all([
-      searchPipedTracks(q),
-      searchAudiusTracks(q)
-    ]);
-
-    let ytList = ytPiped;
-    if(!ytList.length){
-      ytList = await searchInvidiousTracks(q);
-    }
-
-    const combined = [];
-    const maxLen = Math.max(ytList.length, audiusList.length);
-    for(let i = 0; i < maxLen; i++){
-      if(ytList[i]) combined.push(ytList[i]);
-      if(audiusList[i]) combined.push(audiusList[i]);
-    }
-
-    activePlaylist = combined.slice(0, 18);
-    currentTrackIndex = -1;
-
-    if(!activePlaylist.length){
-      statusEl.textContent = 'No streams found. Try another song or artist.';
-      return;
-    }
-
-    statusEl.textContent = `Found ${activePlaylist.length} playable stream(s):`;
-    activePlaylist.forEach((track, idx) => {
-      const li = document.createElement('li');
-      li.className = 'music-item';
-
-      const meta = document.createElement('div');
-      meta.className = 'music-item-meta';
-
-      const tEl = document.createElement('span');
-      tEl.className = 'music-item-title';
-      tEl.textContent = track.title;
-
-      const dur = formatDuration(track.duration);
-      const srcBadge = track.source === 'youtube' ? 'YT' : 'Stream';
-      const aEl = document.createElement('span');
-      aEl.className = 'music-item-artist';
-      aEl.textContent = `${srcBadge} • ${track.artist}${dur ? ' • ' + dur : ''}`;
-
-      meta.append(tEl, aEl);
-
-      const playBtn = document.createElement('button');
-      playBtn.type = 'button';
-      playBtn.className = 'music-play-btn';
-      playBtn.textContent = 'Play';
-      playBtn.onclick = () => playTrack(track, idx);
-
-      li.append(meta, playBtn);
-      resultsEl.append(li);
-    });
-  }
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    runMusicSearch(input.value.trim());
-  });
-
-  if(quickTagsEl){
-    quickTagsEl.addEventListener('click', (e) => {
-      const chip = e.target.closest('.music-tag-chip');
-      if(!chip) return;
-      const q = chip.dataset.q || chip.textContent.trim();
-      input.value = q;
-      runMusicSearch(q);
-    });
-  }
-
-  if(playPauseBtn){
-    playPauseBtn.addEventListener('click', () => {
-      if(!audioEl.src){
-        if(activePlaylist.length){
-          playTrack(activePlaylist[0], 0);
-        } else {
-          input.value = 'lofi chill beats';
-          runMusicSearch('lofi chill beats');
-        }
-        return;
-      }
-      if(audioEl.paused){
-        audioEl.play().catch(() => {});
-      } else {
-        audioEl.pause();
-      }
-    });
-  }
-
-  if(prevBtn){
-    prevBtn.addEventListener('click', () => {
-      if(!activePlaylist.length) return;
-      const prevIdx = currentTrackIndex > 0 ? currentTrackIndex - 1 : activePlaylist.length - 1;
-      playTrack(activePlaylist[prevIdx], prevIdx);
-    });
-  }
-
-  if(nextBtn){
-    nextBtn.addEventListener('click', () => {
-      if(!activePlaylist.length) return;
-      const nextIdx = (currentTrackIndex + 1) % activePlaylist.length;
-      playTrack(activePlaylist[nextIdx], nextIdx);
-    });
-  }
-
-  if(muteBtn){
-    muteBtn.addEventListener('click', () => {
-      audioEl.muted = !audioEl.muted;
-      updateMiniMuteIcon();
-    });
-  }
-
-  audioEl.addEventListener('play', () => {
-    if(tagEl) tagEl.classList.add('is-playing');
-    updateMiniPlayIcon(true);
-    if(miniTimeEl) miniTimeEl.textContent = 'Playing stream...';
-  });
-  audioEl.addEventListener('pause', () => {
-    if(tagEl) tagEl.classList.remove('is-playing');
-    updateMiniPlayIcon(false);
-    if(miniTimeEl && audioEl.src) miniTimeEl.textContent = 'Paused';
-  });
-  audioEl.addEventListener('timeupdate', () => {
-    if(!miniTimeEl) return;
-    const cur = formatDuration(audioEl.currentTime);
-    const tot = Number.isFinite(audioEl.duration) ? formatDuration(audioEl.duration) : '';
-    if(cur) miniTimeEl.textContent = tot ? `${cur} / ${tot}` : `${cur} • Live Stream`;
-  });
-  audioEl.addEventListener('ended', () => {
-    if(tagEl) tagEl.classList.remove('is-playing');
-    updateMiniPlayIcon(false);
-    if(activePlaylist.length){
-      const nextIdx = (currentTrackIndex + 1) % activePlaylist.length;
-      playTrack(activePlaylist[nextIdx], nextIdx);
-    }
-  });
-  audioEl.addEventListener('error', () => {
-    updateMiniPlayIcon(false);
-    if(miniTimeEl) miniTimeEl.textContent = 'Stream error — try next track';
-  });
-
-  const savedTrack = readJSON('workplan-last-track', null);
-  if(savedTrack && savedTrack.id && savedTrack.title){
-    nowPlayingEl.textContent = `${savedTrack.title} — ${savedTrack.artist || 'Artist'}`;
-    audioEl.src = savedTrack.streamUrl || `${hostCache}/v1/tracks/${savedTrack.id}/stream?app_name=${APP_NAME}`;
-    if(miniTimeEl) miniTimeEl.textContent = 'Saved track ready';
-  }
-  updateMiniMuteIcon();
-})();
 
 function selectPageCount(count){
-  pendingPageCount = Math.max(1, Math.min(6, Number(count) || 1));
+  pendingPageCount=Math.max(1,Math.min(6,Number(count)||1));
   syncPageSelectorUI();
 }
 
 function stepPageCount(delta){
-  pendingPageCount = Math.max(1, Math.min(6, pendingPageCount + delta));
+  pendingPageCount=Math.max(1,Math.min(6,pendingPageCount+delta));
   syncPageSelectorUI();
 }
 
 function getMonthYearSelectOptionsHTML(selectedYear){
-  let html = '';
-  for(let y = 2020; y <= 2040; y++){
-    html += '<option value="'+y+'"'+(Number(selectedYear) === y ? ' selected' : '')+'>'+y+'</option>';
+  let html='';
+  for(let y=2020;y<=2040;y++){
+    html+='<option value="'+y+'"'+(Number(selectedYear)===y?' selected':'')+'>'+y+'</option>';
   }
   return html;
 }
 
 function getMonthSelectOptionsHTML(selectedMonth){
-  return monthNames.map((name, idx) =>
-    '<option value="'+idx+'"'+(Number(selectedMonth) === idx ? ' selected' : '')+'>'+name+'</option>'
+  return monthNames.map((name,idx)=>
+    '<option value="'+idx+'"'+(Number(selectedMonth)===idx?' selected':'')+'>'+name+'</option>'
   ).join('');
 }
 
 function updateCalendarSeparatorMonth(idx){
-  const mSel = document.getElementById('month' + idx);
-  const ySel = document.getElementById('year' + idx);
-  const pillEl = document.getElementById('calSepMonthPill' + idx);
-  if(!mSel || !ySel || !pillEl) return;
-  pillEl.textContent = monthNames[+mSel.value].toUpperCase() + ' ' + (+ySel.value);
+  const mSel=document.getElementById('month'+idx);
+  const ySel=document.getElementById('year'+idx);
+  const pillEl=document.getElementById('calSepMonthPill'+idx);
+  if(!mSel||!ySel||!pillEl) return;
+  pillEl.textContent=monthNames[+mSel.value].toUpperCase()+' '+(+ySel.value);
 }
 
-function key(slot = 1){
-  if(slot > 1){
-    const yEl = document.getElementById('year' + slot);
-    const mEl = document.getElementById('month' + slot);
-    return 'workplan-cal' + slot + '-' + (yEl ? yEl.value : '') + '-' + (mEl ? mEl.value : '');
+function key(slot=1){
+  if(slot>1){
+    const yEl=document.getElementById('year'+slot);
+    const mEl=document.getElementById('month'+slot);
+    return 'workplan-cal'+slot+'-'+(yEl?yEl.value:'')+'-'+(mEl?mEl.value:'');
   }
-  return 'workplan-' + document.getElementById('year').value + '-' + document.getElementById('month').value;
+  return 'workplan-'+document.getElementById('year').value+'-'+document.getElementById('month').value;
 }
 
-function customTasksKey(slot = 1){
-  if(slot > 1){
-    const yEl = document.getElementById('year' + slot);
-    const mEl = document.getElementById('month' + slot);
-    return 'workplan-custom-tasks-cal' + slot + '-' + (yEl ? yEl.value : '') + '-' + (mEl ? mEl.value : '');
+function customTasksKey(slot=1){
+  if(slot>1){
+    const yEl=document.getElementById('year'+slot);
+    const mEl=document.getElementById('month'+slot);
+    return 'workplan-custom-tasks-cal'+slot+'-'+(yEl?yEl.value:'')+'-'+(mEl?mEl.value:'');
   }
-  return 'workplan-custom-tasks-' + document.getElementById('year').value + '-' + document.getElementById('month').value;
+  return 'workplan-custom-tasks-'+document.getElementById('year').value+'-'+document.getElementById('month').value;
 }
 
-function buildExtraCalendarSections(customSlotStates = null){
-  const container = document.getElementById('extraCalendarsContainer');
+function buildExtraCalendarSections(customSlotStates=null){
+  const container=document.getElementById('extraCalendarsContainer');
   if(!container) return;
 
-  const prevState = customSlotStates || {};
+  const prevState=customSlotStates||{};
   if(!customSlotStates){
-    container.querySelectorAll('.extra-cal-section').forEach(sec => {
-      const idx = Number(sec.dataset.calIndex);
-      prevState[idx] = {
-        month: document.getElementById('month' + idx)?.value,
-        year: document.getElementById('year' + idx)?.value
+    container.querySelectorAll('.extra-cal-section').forEach(sec=>{
+      const idx=Number(sec.dataset.calIndex);
+      prevState[idx]={
+        month:document.getElementById('month'+idx)?.value,
+        year:document.getElementById('year'+idx)?.value
       };
     });
   }
 
-  const baseM = +document.getElementById('month').value;
-  const baseY = +document.getElementById('year').value;
-  const frag = document.createDocumentFragment();
-  const indicesToRender = [];
+  const baseM=+document.getElementById('month').value;
+  const baseY=+document.getElementById('year').value;
+  const frag=document.createDocumentFragment();
+  const indicesToRender=[];
 
-  for(let idx = 2; idx <= totalCalendarPages; idx++){
-    const offsetMonths = idx - 1;
-    const defaultTotalM = baseY * 12 + baseM + offsetMonths;
-    const defaultY = Math.floor(defaultTotalM / 12);
-    const defaultM = defaultTotalM % 12;
+  for(let idx=2;idx<=totalCalendarPages;idx++){
+    const offsetMonths=idx-1;
+    const defaultTotalM=baseY*12+baseM+offsetMonths;
+    const defaultY=Math.floor(defaultTotalM/12);
+    const defaultM=defaultTotalM%12;
 
-    const chosenY = prevState[idx]?.year ?? defaultY;
-    const chosenM = prevState[idx]?.month ?? defaultM;
-    const initialMonthText = monthNames[Number(chosenM)].toUpperCase() + ' ' + chosenY;
+    const chosenY=prevState[idx]?.year??defaultY;
+    const chosenM=prevState[idx]?.month??defaultM;
+    const initialMonthText=monthNames[Number(chosenM)].toUpperCase()+' '+chosenY;
 
-    const sec = document.createElement('section');
-    sec.className = 'extra-cal-section';
-    sec.id = 'extraCalendarSection' + idx;
-    sec.dataset.calIndex = String(idx);
-    sec.setAttribute('aria-label', 'Workplan #' + idx);
+    const sec=document.createElement('section');
+    sec.className='extra-cal-section';
+    sec.id='extraCalendarSection'+idx;
+    sec.dataset.calIndex=String(idx);
+    sec.setAttribute('aria-label','Workplan #'+idx);
 
-    sec.innerHTML =
-      '<div class="cal-month-separator" id="calMonthSeparator' + idx + '">' +
-        '<div class="cal-sep-left">' +
-          '<span class="cal-sep-tag">WORKPLAN #' + idx + '</span>' +
-          '<span class="cal-sep-month-pill" id="calSepMonthPill' + idx + '">' + initialMonthText + '</span>' +
-        '</div>' +
-        '<div class="extra-cal-banner-actions">' +
-          '<button type="button" class="btn-modern-soft" onclick="clearCalendarSlot(' + idx + ')">Reset #' + idx + '</button>' +
-          '<button type="button" class="btn-mini-danger" onclick="removeCalendarSlot(' + idx + ')">Remove</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="dashboard-bar">' +
-        '<div class="controls">' +
-          '<label>Month<select id="month' + idx + '" onchange="renderExtraCalendar(' + idx + ')">' + getMonthSelectOptionsHTML(chosenM) + '</select></label>' +
-          '<label>Year<select id="year' + idx + '" onchange="renderExtraCalendar(' + idx + ')">' + getMonthYearSelectOptionsHTML(chosenY) + '</select></label>' +
-        '</div>' +
-        '<div class="stats-strip" aria-label="Workplan #' + idx + ' Summary">' +
-          '<div class="stat-item"><span class="stat-label">Days</span><span class="stat-value" id="statTotalDays' + idx + '">30</span></div>' +
-          '<div class="stat-item"><span class="stat-label">Scheduled</span><span class="stat-value is-blue" id="statScheduled' + idx + '">0</span></div>' +
-          '<div class="stat-item"><span class="stat-label">Dayoffs</span><span class="stat-value is-red" id="statDayoffs' + idx + '">0</span></div>' +
-          '<div class="stat-item"><span class="stat-label">Open</span><span class="stat-value is-muted" id="statOpen' + idx + '">30</span></div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="sheet-card">' +
-        '<div class="monthtitle" id="title' + idx + '"></div>' +
-        '<div class="calendar-scroll"><div class="calendar" id="calendar' + idx + '"></div></div>' +
-        '<div class="signatures" id="signatures' + idx + '"></div>' +
+    sec.innerHTML=
+      '<div class="cal-month-separator" id="calMonthSeparator'+idx+'">'+
+        '<div class="cal-sep-left">'+
+          '<span class="cal-sep-tag">WORKPLAN #'+idx+'</span>'+
+          '<span class="cal-sep-month-pill" id="calSepMonthPill'+idx+'">'+initialMonthText+'</span>'+
+        '</div>'+
+        '<div class="extra-cal-banner-actions">'+
+          '<button type="button" class="btn-modern-soft" onclick="clearCalendarSlot('+idx+')">Reset #'+idx+'</button>'+
+          '<button type="button" class="btn-mini-danger" onclick="removeCalendarSlot('+idx+')">Remove</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="dashboard-bar">'+
+        '<div class="controls">'+
+          '<label>Month<select id="month'+idx+'" onchange="renderExtraCalendar('+idx+')">'+getMonthSelectOptionsHTML(chosenM)+'</select></label>'+
+          '<label>Year<select id="year'+idx+'" onchange="renderExtraCalendar('+idx+')">'+getMonthYearSelectOptionsHTML(chosenY)+'</select></label>'+
+        '</div>'+
+        '<div class="stats-strip" aria-label="Workplan #'+idx+' Summary">'+
+          '<div class="stat-item"><span class="stat-label">Days</span><span class="stat-value" id="statTotalDays'+idx+'">30</span></div>'+
+          '<div class="stat-item"><span class="stat-label">Scheduled</span><span class="stat-value is-blue" id="statScheduled'+idx+'">0</span></div>'+
+          '<div class="stat-item"><span class="stat-label">Dayoffs</span><span class="stat-value is-red" id="statDayoffs'+idx+'">0</span></div>'+
+          '<div class="stat-item"><span class="stat-label">Open</span><span class="stat-value is-muted" id="statOpen'+idx+'">30</span></div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="sheet-card">'+
+        '<div class="monthtitle" id="title'+idx+'"></div>'+
+        '<div class="calendar-scroll"><div class="calendar" id="calendar'+idx+'"></div></div>'+
+        '<div class="signatures" id="signatures'+idx+'"></div>'+
       '</div>';
 
     frag.append(sec);
@@ -3332,349 +2573,355 @@ function buildExtraCalendarSections(customSlotStates = null){
   }
 
   container.replaceChildren(frag);
-  indicesToRender.forEach(idx => renderExtraCalendar(idx));
+  indicesToRender.forEach(idx=>renderExtraCalendar(idx));
   syncWp1BarVisibility();
 }
 
 function applySelectedCalendarPages(){
-  totalCalendarPages = Math.max(1, Math.min(6, pendingPageCount));
-  localStorage.setItem('workplan-total-pages', String(totalCalendarPages));
+  totalCalendarPages=Math.max(1,Math.min(6,pendingPageCount));
+  localStorage.setItem('workplan-total-pages',String(totalCalendarPages));
   closeNewCalPopover();
   syncPageSelectorUI();
   buildExtraCalendarSections();
 
-  if(totalCalendarPages > 1){
-    document.getElementById('extraCalendarSection2')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    showResetToast(totalCalendarPages + ' workplan pages ready.');
-  } else {
+  if(totalCalendarPages>1){
+    document.getElementById('extraCalendarSection2')?.scrollIntoView({behavior:'smooth',block:'start'});
+    showResetToast(totalCalendarPages+' workplan pages ready.');
+  }else{
     showResetToast('Single workplan active.');
   }
 }
 
 function removeCalendarSlot(removedIdx){
-  if(removedIdx <= 1 || totalCalendarPages <= 1) return;
+  if(removedIdx<=1||totalCalendarPages<=1) return;
 
-  const remainingSlots = [];
-  for(let i = 2; i <= totalCalendarPages; i++){
-    if(i === removedIdx) continue;
-    const mVal = document.getElementById('month' + i)?.value ?? '0';
-    const yVal = document.getElementById('year' + i)?.value ?? String(new Date().getFullYear());
-    const dataKey = 'workplan-cal' + i + '-' + yVal + '-' + mVal;
-    const customKey = 'workplan-custom-tasks-cal' + i + '-' + yVal + '-' + mVal;
+  const remainingSlots=[];
+  for(let i=2;i<=totalCalendarPages;i++){
+    if(i===removedIdx) continue;
+    const mVal=document.getElementById('month'+i)?.value??'0';
+    const yVal=document.getElementById('year'+i)?.value??String(new Date().getFullYear());
+    const dataKey='workplan-cal'+i+'-'+yVal+'-'+mVal;
+    const customKey='workplan-custom-tasks-cal'+i+'-'+yVal+'-'+mVal;
     remainingSlots.push({
-      month: mVal,
-      year: yVal,
-      data: localStorage.getItem(dataKey),
-      customTasks: localStorage.getItem(customKey)
+      month:mVal,
+      year:yVal,
+      data:localStorage.getItem(dataKey),
+      customTasks:localStorage.getItem(customKey)
     });
   }
 
-  for(let i = 2; i <= 6; i++){
-    const mEl = document.getElementById('month' + i);
-    const yEl = document.getElementById('year' + i);
-    if(mEl && yEl){
-      localStorage.removeItem('workplan-cal' + i + '-' + yEl.value + '-' + mEl.value);
-      localStorage.removeItem('workplan-custom-tasks-cal' + i + '-' + yEl.value + '-' + mEl.value);
+  for(let i=2;i<=6;i++){
+    const mEl=document.getElementById('month'+i);
+    const yEl=document.getElementById('year'+i);
+    if(mEl&&yEl){
+      localStorage.removeItem('workplan-cal'+i+'-'+yEl.value+'-'+mEl.value);
+      localStorage.removeItem('workplan-custom-tasks-cal'+i+'-'+yEl.value+'-'+mEl.value);
     }
   }
 
-  totalCalendarPages = Math.max(1, totalCalendarPages - 1);
-  localStorage.setItem('workplan-total-pages', String(totalCalendarPages));
-  pendingPageCount = Math.max(2, totalCalendarPages || 2);
+  totalCalendarPages=Math.max(1,totalCalendarPages-1);
+  localStorage.setItem('workplan-total-pages',String(totalCalendarPages));
+  pendingPageCount=Math.max(2,totalCalendarPages||2);
 
-  const reindexedStates = {};
-  remainingSlots.forEach((slotObj, idxOffset) => {
-    const newSlotNum = idxOffset + 2;
-    reindexedStates[newSlotNum] = {
-      month: slotObj.month,
-      year: slotObj.year
+  const reindexedStates={};
+  remainingSlots.forEach((slotObj,idxOffset)=>{
+    const newSlotNum=idxOffset+2;
+    reindexedStates[newSlotNum]={
+      month:slotObj.month,
+      year:slotObj.year
     };
-    const newDataKey = 'workplan-cal' + newSlotNum + '-' + slotObj.year + '-' + slotObj.month;
-    const newCustomKey = 'workplan-custom-tasks-cal' + newSlotNum + '-' + slotObj.year + '-' + slotObj.month;
-    if(slotObj.data !== null){
-      localStorage.setItem(newDataKey, slotObj.data);
+    const newDataKey='workplan-cal'+newSlotNum+'-'+slotObj.year+'-'+slotObj.month;
+    const newCustomKey='workplan-custom-tasks-cal'+newSlotNum+'-'+slotObj.year+'-'+slotObj.month;
+    if(slotObj.data!==null){
+      localStorage.setItem(newDataKey,slotObj.data);
     }
-    if(slotObj.customTasks !== null){
-      localStorage.setItem(newCustomKey, slotObj.customTasks);
+    if(slotObj.customTasks!==null){
+      localStorage.setItem(newCustomKey,slotObj.customTasks);
     }
   });
 
   syncPageSelectorUI();
   buildExtraCalendarSections(reindexedStates);
-  showResetToast('Workplan #' + removedIdx + ' removed.');
+  showResetToast('Workplan #'+removedIdx+' removed.');
 }
 
 function getAllTaskOptions(savedCustomTasks){
-  const extras = Array.isArray(savedCustomTasks) ? savedCustomTasks : [];
-  const merged = [...taskOptions];
-  extras.forEach(item => {
-    if(typeof item === 'string' && item.trim() && !merged.some(existing => existing.toLowerCase() === item.trim().toLowerCase())){
-      merged.push(item.trim());
+  const extras=Array.isArray(savedCustomTasks)?savedCustomTasks:[];
+  const merged=[...taskOptions];
+  const seenLower=new Set(taskOptionsLowerSet);
+  extras.forEach(item=>{
+    if(typeof item==='string'){
+      const trimmed=item.trim();
+      const lower=trimmed.toLowerCase();
+      if(trimmed&&!seenLower.has(lower)){
+        seenLower.add(lower);
+        merged.push(trimmed);
+      }
     }
   });
   return merged;
 }
 
 function isCustomTask(taskText){
-  const trimmed = (taskText || '').trim().toLowerCase();
+  const trimmed=(taskText||'').trim().toLowerCase();
   if(!trimmed) return false;
-  return !taskOptions.some(base => base.toLowerCase() === trimmed);
+  return !taskOptionsLowerSet.has(trimmed);
 }
 
-function getEffectiveOffset(y, m){
-  return new Date(y, m, 1).getDay();
+function getEffectiveOffset(y,m){
+  return new Date(y,m,1).getDay();
 }
 
-function getDaysInMonth(y, m){
-  return new Date(y, m + 1, 0).getDate();
+function getDaysInMonth(y,m){
+  return new Date(y,m+1,0).getDate();
 }
 
 function computeTaskFontPx(text){
-  if(!text || !text.trim()) return 11.2;
-  const lines = text.split('\n').reduce((n, line) => n + Math.max(1, Math.ceil(line.length / 26)), 0);
-  if(lines >= 15) return 7.6;
-  if(lines >= 12) return 8.2;
-  if(lines >= 9) return 9.0;
-  if(lines >= 6) return 9.8;
-  if(lines >= 4) return 10.6;
+  if(!text||!text.trim()) return 11.2;
+  const lines=text.split('\n').reduce((n,line)=>n+Math.max(1,Math.ceil(line.length/26)),0);
+  if(lines>=15) return 7.6;
+  if(lines>=12) return 8.2;
+  if(lines>=9) return 9.0;
+  if(lines>=6) return 9.8;
+  if(lines>=4) return 10.6;
   return 11.4;
 }
 
-function positionShiftMenu(toggleEl, menuEl, pickWrap, dayCell){
-  const headerEl = document.querySelector('header');
-  const headerBottom = headerEl ? Math.max(0, headerEl.getBoundingClientRect().bottom) : 0;
-  const rect = toggleEl.getBoundingClientRect();
-  const minTop = Math.max(8, headerBottom + 6);
+function positionShiftMenu(toggleEl,menuEl,pickWrap,dayCell){
+  const headerEl=document.querySelector('header');
+  const headerBottom=headerEl?Math.max(0,headerEl.getBoundingClientRect().bottom):0;
+  const rect=toggleEl.getBoundingClientRect();
+  const minTop=Math.max(8,headerBottom+6);
 
-  if(rect.bottom <= headerBottom + 2 || rect.top >= window.innerHeight - 6){
-    menuEl.style.display = 'none';
+  if(rect.bottom<=headerBottom+2||rect.top>=window.innerHeight-6){
+    menuEl.style.display='none';
     return;
   }
 
-  menuEl.style.display = 'flex';
-  const menuW = menuEl.offsetWidth || 185;
-  const maxAvailBelow = Math.max(48, window.innerHeight - minTop - 8);
-  menuEl.style.maxHeight = maxAvailBelow + 'px';
-  const menuH = Math.min(menuEl.scrollHeight || 165, maxAvailBelow);
+  menuEl.style.display='flex';
+  const menuW=menuEl.offsetWidth||185;
+  const maxAvailBelow=Math.max(48,window.innerHeight-minTop-8);
+  menuEl.style.maxHeight=maxAvailBelow+'px';
+  const menuH=Math.min(menuEl.scrollHeight||165,maxAvailBelow);
 
-  let leftPos = Math.max(8, Math.min(rect.left, window.innerWidth - menuW - 8));
-  let topPos = rect.bottom + 4;
-  if(topPos < minTop) topPos = minTop;
-  if(topPos + menuH > window.innerHeight - 8){
-    const aboveTop = rect.top - menuH - 4;
-    topPos = aboveTop >= minTop ? aboveTop : minTop;
+  let leftPos=Math.max(8,Math.min(rect.left,window.innerWidth-menuW-8));
+  let topPos=rect.bottom+4;
+  if(topPos<minTop) topPos=minTop;
+  if(topPos+menuH>window.innerHeight-8){
+    const aboveTop=rect.top-menuH-4;
+    topPos=aboveTop>=minTop?aboveTop:minTop;
   }
 
-  menuEl.style.left = leftPos + 'px';
-  menuEl.style.top = topPos + 'px';
+  menuEl.style.left=leftPos+'px';
+  menuEl.style.top=topPos+'px';
   if(pickWrap) pickWrap.classList.add('dropdown-open');
   if(dayCell) dayCell.classList.add('dropdown-open');
 }
 
-function positionTaskDropdown(toggleEl, listEl, pickWrap){
-  if(!toggleEl || !listEl || !pickWrap) return;
+function positionTaskDropdown(toggleEl,listEl,pickWrap){
+  if(!toggleEl||!listEl||!pickWrap) return;
   pickWrap.classList.remove('align-left-edge');
-  listEl.style.left = '0';
-  listEl.style.right = 'auto';
-  listEl.style.transform = '';
+  listEl.style.left='0';
+  listEl.style.right='auto';
+  listEl.style.transform='';
 
-  const rect = toggleEl.getBoundingClientRect();
-  const menuW = Math.min(296, window.innerWidth - 20);
-  listEl.style.width = menuW + 'px';
+  const rect=toggleEl.getBoundingClientRect();
+  const menuW=Math.min(296,window.innerWidth-20);
+  listEl.style.width=menuW+'px';
 
-  const margin = 10;
-  const rightOverflow = (rect.left + menuW) - (window.innerWidth - margin);
+  const margin=10;
+  const rightOverflow=(rect.left+menuW)-(window.innerWidth-margin);
 
-  if(rightOverflow > 0){
-    const rightAlignedLeft = rect.right - menuW;
-    if(rightAlignedLeft >= margin){
+  if(rightOverflow>0){
+    const rightAlignedLeft=rect.right-menuW;
+    if(rightAlignedLeft>=margin){
       pickWrap.classList.add('align-left-edge');
-      listEl.style.left = 'auto';
-      listEl.style.right = '0';
-    } else {
-      const clampedLeft = Math.max(margin, Math.min(rect.left, window.innerWidth - menuW - margin));
-      const shiftLeft = clampedLeft - rect.left;
-      listEl.style.transform = 'translateX(' + Math.round(shiftLeft) + 'px)';
+      listEl.style.left='auto';
+      listEl.style.right='0';
+    }else{
+      const clampedLeft=Math.max(margin,Math.min(rect.left,window.innerWidth-menuW-margin));
+      const shiftLeft=clampedLeft-rect.left;
+      listEl.style.transform='translateX('+Math.round(shiftLeft)+'px)';
     }
   }
 }
 
 function syncWp1BarVisibility(){
-  const wp1Bar = document.getElementById('wp1ActionBar');
+  const wp1Bar=document.getElementById('wp1ActionBar');
   if(!wp1Bar) return;
-  wp1Bar.classList.toggle('is-visible', totalCalendarPages > 1);
+  wp1Bar.classList.toggle('is-visible',totalCalendarPages>1);
 }
 
-function updateDashboardStatsForContainer(calId, ids){
-  const calEl = document.getElementById(calId);
+function updateDashboardStatsForContainer(calId,ids){
+  const calEl=document.getElementById(calId);
   if(!calEl) return;
-  const dayCells = calEl.querySelectorAll('.day[data-day]');
-  const total = dayCells.length;
-  let scheduled = 0;
-  let dayoffs = 0;
+  const dayCells=calEl.querySelectorAll('.day[data-day]');
+  const total=dayCells.length;
+  let scheduled=0;
+  let dayoffs=0;
 
-  dayCells.forEach(cell => {
-    const shiftVal = (cell.querySelector('.shift-select')?.value || '').toUpperCase();
-    const taVal = (cell.querySelector('textarea')?.value || '').trim().toUpperCase();
-    if(shiftVal === 'DAYOFF' || taVal === 'OFF'){
+  dayCells.forEach(cell=>{
+    const shiftVal=(cell.querySelector('.shift-select')?.value||'').toUpperCase();
+    const taVal=(cell.querySelector('textarea')?.value||'').trim().toUpperCase();
+    if(shiftVal==='DAYOFF'||taVal==='OFF'){
       dayoffs++;
-    } else if(shiftVal !== '' || taVal !== ''){
+    }else if(shiftVal!==''||taVal!==''){
       scheduled++;
     }
   });
 
-  const open = Math.max(0, total - scheduled - dayoffs);
-  const elTotal = document.getElementById(ids.total);
-  const elSched = document.getElementById(ids.scheduled);
-  const elOff = document.getElementById(ids.dayoffs);
-  const elOpen = document.getElementById(ids.open);
-  if(elTotal) elTotal.textContent = total;
-  if(elSched) elSched.textContent = scheduled;
-  if(elOff) elOff.textContent = dayoffs;
-  if(elOpen) elOpen.textContent = open;
+  const open=Math.max(0,total-scheduled-dayoffs);
+  const elTotal=document.getElementById(ids.total);
+  const elSched=document.getElementById(ids.scheduled);
+  const elOff=document.getElementById(ids.dayoffs);
+  const elOpen=document.getElementById(ids.open);
+  if(elTotal) elTotal.textContent=total;
+  if(elSched) elSched.textContent=scheduled;
+  if(elOff) elOff.textContent=dayoffs;
+  if(elOpen) elOpen.textContent=open;
 }
 
 function updateDashboardStats(){
-  updateDashboardStatsForContainer('calendar', {
-    total: 'statTotalDays',
-    scheduled: 'statScheduled',
-    dayoffs: 'statDayoffs',
-    open: 'statOpen'
+  updateDashboardStatsForContainer('calendar',{
+    total:'statTotalDays',
+    scheduled:'statScheduled',
+    dayoffs:'statDayoffs',
+    open:'statOpen'
   });
-  for(let idx = 2; idx <= totalCalendarPages; idx++){
-    updateDashboardStatsForContainer('calendar' + idx, {
-      total: 'statTotalDays' + idx,
-      scheduled: 'statScheduled' + idx,
-      dayoffs: 'statDayoffs' + idx,
-      open: 'statOpen' + idx
+  for(let idx=2;idx<=totalCalendarPages;idx++){
+    updateDashboardStatsForContainer('calendar'+idx,{
+      total:'statTotalDays'+idx,
+      scheduled:'statScheduled'+idx,
+      dayoffs:'statDayoffs'+idx,
+      open:'statOpen'+idx
     });
   }
   syncWp1BarVisibility();
 }
 
-function setShiftUI(cell, val){
+function setShiftUI(cell,val){
   if(!cell) return;
-  const hidden = cell.querySelector('.shift-select');
-  const toggle = cell.querySelector('.shift-toggle');
-  if(hidden) hidden.value = val;
+  const hidden=cell.querySelector('.shift-select');
+  const toggle=cell.querySelector('.shift-toggle');
+  if(hidden) hidden.value=val;
   if(toggle){
-    toggle.textContent = (val || 'SHIFT') + ' ▾';
-    toggle.title = val || 'Choose shift';
-    toggle.classList.toggle('is-dayoff', val.toUpperCase() === 'DAYOFF');
+    toggle.textContent=(val||'SHIFT')+' ▾';
+    toggle.title=val||'Choose shift';
+    toggle.classList.toggle('is-dayoff',val.toUpperCase()==='DAYOFF');
   }
-  cell.querySelectorAll('.shift-menu-item').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.val === val);
+  cell.querySelectorAll('.shift-menu-item').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.val===val);
   });
 }
 
-function applyDayoffAppearance(shiftEl, taEl){
-  const isDayoff = (shiftEl.value || '').toUpperCase() === 'DAYOFF';
-  shiftEl.classList.toggle('is-dayoff', isDayoff);
+function applyDayoffAppearance(shiftEl,taEl){
+  const isDayoff=(shiftEl.value||'').toUpperCase()==='DAYOFF';
+  shiftEl.classList.toggle('is-dayoff',isDayoff);
   if(isDayoff){
     taEl.classList.remove('task-note-hidden');
-    taEl.value = 'OFF';
-    taEl.style.color = 'red';
-    taEl.style.fontWeight = '700';
-    taEl.style.textAlign = 'center';
-  } else if(taEl.value.trim().toUpperCase() === 'OFF'){
-    taEl.value = '';
-    taEl.style.color = '';
-    taEl.style.fontWeight = '';
-    taEl.style.textAlign = document.getElementById('textAlign').value || 'left';
+    taEl.value='OFF';
+    taEl.style.color='red';
+    taEl.style.fontWeight='700';
+    taEl.style.textAlign='center';
+  }else if(taEl.value.trim().toUpperCase()==='OFF'){
+    taEl.value='';
+    taEl.style.color='';
+    taEl.style.fontWeight='';
+    taEl.style.textAlign=document.getElementById('textAlign').value||'left';
     taEl.classList.add('task-note-hidden');
   }
 }
 
-function createTaskOptionRow(taskText, isChecked, slot = 1){
-  const custom = isCustomTask(taskText);
-  const lab = document.createElement('label');
-  if(custom) lab.className = 'is-custom-task-row';
+function createTaskOptionRow(taskText,isChecked,slot=1){
+  const custom=isCustomTask(taskText);
+  const lab=document.createElement('label');
+  if(custom) lab.className='is-custom-task-row';
 
-  const cb = document.createElement('input');
-  cb.type = 'checkbox';
-  cb.value = taskText;
-  cb.checked = Boolean(isChecked);
+  const cb=document.createElement('input');
+  cb.type='checkbox';
+  cb.value=taskText;
+  cb.checked=Boolean(isChecked);
 
   if(!custom){
-    const txtSpan = document.createElement('span');
-    txtSpan.className = 'custom-task-text';
-    txtSpan.textContent = taskText;
-    lab.append(cb, txtSpan);
+    const txtSpan=document.createElement('span');
+    txtSpan.className='custom-task-text';
+    txtSpan.textContent=taskText;
+    lab.append(cb,txtSpan);
     return lab;
   }
 
-  const leftWrap = document.createElement('span');
-  leftWrap.className = 'custom-task-check-wrap';
-  const txtSpan = document.createElement('span');
-  txtSpan.className = 'custom-task-text';
-  txtSpan.textContent = taskText;
-  leftWrap.append(cb, txtSpan);
+  const leftWrap=document.createElement('span');
+  leftWrap.className='custom-task-check-wrap';
+  const txtSpan=document.createElement('span');
+  txtSpan.className='custom-task-text';
+  txtSpan.textContent=taskText;
+  leftWrap.append(cb,txtSpan);
 
-  const actions = document.createElement('span');
-  actions.className = 'custom-task-actions';
+  const actions=document.createElement('span');
+  actions.className='custom-task-actions';
 
-  const editBtn = document.createElement('button');
-  editBtn.type = 'button';
-  editBtn.className = 'custom-item-action-btn custom-item-edit-btn';
-  editBtn.title = 'Edit custom task';
-  editBtn.textContent = '✎';
-  editBtn.onclick = (e) => {
+  const editBtn=document.createElement('button');
+  editBtn.type='button';
+  editBtn.className='custom-item-action-btn custom-item-edit-btn';
+  editBtn.title='Edit custom task';
+  editBtn.textContent='✎';
+  editBtn.onclick=(e)=>{
     e.preventDefault();
     e.stopPropagation();
-    openInlineEditCustomTask(lab, cb.value, slot);
+    openInlineEditCustomTask(lab,cb.value,slot);
   };
 
-  const delBtn = document.createElement('button');
-  delBtn.type = 'button';
-  delBtn.className = 'custom-item-action-btn custom-item-del-btn';
-  delBtn.title = 'Delete custom task';
-  delBtn.textContent = '✕';
-  delBtn.onclick = (e) => {
+  const delBtn=document.createElement('button');
+  delBtn.type='button';
+  delBtn.className='custom-item-action-btn custom-item-del-btn';
+  delBtn.title='Delete custom task';
+  delBtn.textContent='✕';
+  delBtn.onclick=(e)=>{
     e.preventDefault();
     e.stopPropagation();
-    deleteCustomTaskEverywhere(cb.value, slot);
+    deleteCustomTaskEverywhere(cb.value,slot);
   };
 
-  actions.append(editBtn, delBtn);
-  lab.append(leftWrap, actions);
+  actions.append(editBtn,delBtn);
+  lab.append(leftWrap,actions);
   return lab;
 }
 
-function openInlineEditCustomTask(labelEl, oldTaskText, slot = 1){
-  const parent = labelEl.parentNode;
+function openInlineEditCustomTask(labelEl,oldTaskText,slot=1){
+  const parent=labelEl.parentNode;
   if(!parent) return;
 
-  const wasChecked = Boolean(labelEl.querySelector('input[type="checkbox"]')?.checked);
+  const wasChecked=Boolean(labelEl.querySelector('input[type="checkbox"]')?.checked);
 
-  const editRow = document.createElement('div');
-  editRow.className = 'custom-inline-edit-row';
-  editRow.onclick = (e) => e.stopPropagation();
+  const editRow=document.createElement('div');
+  editRow.className='custom-inline-edit-row';
+  editRow.onclick=(e)=>e.stopPropagation();
 
-  const input = document.createElement('input');
-  input.type = 'text';
-  input.className = 'custom-inline-edit-input';
-  input.value = oldTaskText;
+  const input=document.createElement('input');
+  input.type='text';
+  input.className='custom-inline-edit-input';
+  input.value=oldTaskText;
 
-  const saveBtn = document.createElement('button');
-  saveBtn.type = 'button';
-  saveBtn.className = 'custom-inline-save-btn';
-  saveBtn.textContent = 'Save';
+  const saveBtn=document.createElement('button');
+  saveBtn.type='button';
+  saveBtn.className='custom-inline-save-btn';
+  saveBtn.textContent='Save';
 
-  const cancelBtn = document.createElement('button');
-  cancelBtn.type = 'button';
-  cancelBtn.className = 'custom-inline-cancel-btn';
-  cancelBtn.textContent = '✕';
+  const cancelBtn=document.createElement('button');
+  cancelBtn.type='button';
+  cancelBtn.className='custom-inline-cancel-btn';
+  cancelBtn.textContent='✕';
 
-  const commitEdit = () => {
-    const newVal = input.value.trim();
+  const commitEdit=()=>{
+    const newVal=input.value.trim();
     if(!newVal){
       input.focus();
       return;
     }
-    if(newVal.toLowerCase() !== oldTaskText.toLowerCase()){
-      const currentCustomList = readJSON(customTasksKey(slot), []);
-      const duplicateExists = getAllTaskOptions(currentCustomList).some(
-        t => t.toLowerCase() === newVal.toLowerCase() && t.toLowerCase() !== oldTaskText.toLowerCase()
+    if(newVal.toLowerCase()!==oldTaskText.toLowerCase()){
+      const currentCustomList=readJSON(customTasksKey(slot),[]);
+      const duplicateExists=getAllTaskOptions(currentCustomList).some(
+        t=>t.toLowerCase()===newVal.toLowerCase()&&t.toLowerCase()!==oldTaskText.toLowerCase()
       );
       if(duplicateExists){
         showResetToast('Task already exists.');
@@ -3682,585 +2929,577 @@ function openInlineEditCustomTask(labelEl, oldTaskText, slot = 1){
         return;
       }
     }
-    renameCustomTaskEverywhere(oldTaskText, newVal, slot, wasChecked, editRow);
+    renameCustomTaskEverywhere(oldTaskText,newVal,slot,wasChecked,editRow);
   };
 
-  saveBtn.onclick = (e) => {
+  saveBtn.onclick=(e)=>{
     e.stopPropagation();
     commitEdit();
   };
-  cancelBtn.onclick = (e) => {
+  cancelBtn.onclick=(e)=>{
     e.stopPropagation();
-    const restored = createTaskOptionRow(oldTaskText, wasChecked, slot);
-    if(editRow.parentNode) editRow.parentNode.replaceChild(restored, editRow);
+    const restored=createTaskOptionRow(oldTaskText,wasChecked,slot);
+    if(editRow.parentNode) editRow.parentNode.replaceChild(restored,editRow);
   };
-  input.onkeydown = (e) => {
-    if(e.key === 'Enter'){
+  input.onkeydown=(e)=>{
+    if(e.key==='Enter'){
       e.preventDefault();
       e.stopPropagation();
       commitEdit();
-    } else if(e.key === 'Escape'){
+    }else if(e.key==='Escape'){
       e.preventDefault();
       e.stopPropagation();
       cancelBtn.click();
     }
   };
 
-  editRow.append(input, saveBtn, cancelBtn);
-  parent.replaceChild(editRow, labelEl);
+  editRow.append(input,saveBtn,cancelBtn);
+  parent.replaceChild(editRow,labelEl);
   input.focus();
   input.select();
 }
 
-function renameCustomTaskEverywhere(oldText, newText, slot = 1, wasChecked = false, activeEditRow = null){
-  const oldLower = oldText.trim().toLowerCase();
-  const currentCustomList = readJSON(customTasksKey(slot), []);
-  const updatedCustomList = currentCustomList.map(item =>
-    item.trim().toLowerCase() === oldLower ? newText : item
+function renameCustomTaskEverywhere(oldText,newText,slot=1,wasChecked=false,activeEditRow=null){
+  const oldLower=oldText.trim().toLowerCase();
+  const currentCustomList=readJSON(customTasksKey(slot),[]);
+  const updatedCustomList=currentCustomList.map(item=>
+    item.trim().toLowerCase()===oldLower?newText:item
   );
-  localStorage.setItem(customTasksKey(slot), JSON.stringify(updatedCustomList));
+  localStorage.setItem(customTasksKey(slot),JSON.stringify(updatedCustomList));
 
-  const calEl = document.getElementById(slot > 1 ? 'calendar' + slot : 'calendar');
-  calEl?.querySelectorAll('.day[data-day]').forEach(dayCell => {
-    const itemsWrap = dayCell.querySelector('.task-checkbox-items');
+  const calEl=document.getElementById(slot>1?'calendar'+slot:'calendar');
+  calEl?.querySelectorAll('.day[data-day]').forEach(dayCell=>{
+    const itemsWrap=dayCell.querySelector('.task-checkbox-items');
     if(itemsWrap){
-      if(activeEditRow && activeEditRow.parentNode === itemsWrap){
-        itemsWrap.replaceChild(createTaskOptionRow(newText, wasChecked, slot), activeEditRow);
+      if(activeEditRow&&activeEditRow.parentNode===itemsWrap){
+        itemsWrap.replaceChild(createTaskOptionRow(newText,wasChecked,slot),activeEditRow);
       }
-      itemsWrap.querySelectorAll('label').forEach(lab => {
-        const cb = lab.querySelector('input[type="checkbox"]');
-        const txt = lab.querySelector('.custom-task-text');
-        if(cb && cb.value.trim().toLowerCase() === oldLower){
-          const checkedState = cb.checked;
-          cb.value = newText;
-          cb.checked = checkedState;
-          if(txt) txt.textContent = newText;
+      itemsWrap.querySelectorAll('label').forEach(lab=>{
+        const cb=lab.querySelector('input[type="checkbox"]');
+        const txt=lab.querySelector('.custom-task-text');
+        if(cb&&cb.value.trim().toLowerCase()===oldLower){
+          const checkedState=cb.checked;
+          cb.value=newText;
+          cb.checked=checkedState;
+          if(txt) txt.textContent=newText;
         }
       });
     }
 
-    const ta = dayCell.querySelector('textarea');
-    if(ta && !ta.classList.contains('task-note-hidden') && ta.value.trim().toUpperCase() !== 'OFF'){
-      const mode = dayCell.dataset.caseMode || 'upper';
-      const formattedNew = applyCaseByMode(newText, mode);
-      let changed = false;
-      const updatedLines = ta.value.split('\n').map(line => {
-        const stripped = line.replace(/^-+/, '').trim();
-        if(stripped.toLowerCase() === oldLower){
-          changed = true;
-          return (line.startsWith('-') ? '-' : '') + formattedNew;
+    const ta=dayCell.querySelector('textarea');
+    if(ta&&!ta.classList.contains('task-note-hidden')&&ta.value.trim().toUpperCase()!=='OFF'){
+      const mode=dayCell.dataset.caseMode||'upper';
+      const formattedNew=applyCaseByMode(newText,mode);
+      let changed=false;
+      const updatedLines=ta.value.split('\n').map(line=>{
+        const stripped=line.replace(/^-+/,'').trim();
+        if(stripped.toLowerCase()===oldLower){
+          changed=true;
+          return (line.startsWith('-')?'-':'')+formattedNew;
         }
         return line;
       });
-      if(changed) ta.value = updatedLines.join('\n');
+      if(changed) ta.value=updatedLines.join('\n');
     }
 
-    const checkedCount = dayCell.querySelectorAll('.task-checkbox-items input[type="checkbox"]:checked').length;
-    const tgl = dayCell.querySelector('.tasktoggle');
-    if(tgl) tgl.textContent = checkedCount ? 'Choose task ('+checkedCount+' selected) ▼' : 'Choose task ▼';
+    const checkedCount=dayCell.querySelectorAll('.task-checkbox-items input[type="checkbox"]:checked').length;
+    const tgl=dayCell.querySelector('.tasktoggle');
+    if(tgl) tgl.textContent=checkedCount?'Choose task ('+checkedCount+' selected) ▼':'Choose task ▼';
   });
 
   saveLocal();
   showResetToast('Custom task updated.');
 }
 
-function deleteCustomTaskEverywhere(taskText, slot = 1){
-  const targetLower = taskText.trim().toLowerCase();
-  const currentCustomList = readJSON(customTasksKey(slot), []);
-  const filteredCustomList = currentCustomList.filter(
-    item => item.trim().toLowerCase() !== targetLower
+function deleteCustomTaskEverywhere(taskText,slot=1){
+  const targetLower=taskText.trim().toLowerCase();
+  const currentCustomList=readJSON(customTasksKey(slot),[]);
+  const filteredCustomList=currentCustomList.filter(
+    item=>item.trim().toLowerCase()!==targetLower
   );
-  localStorage.setItem(customTasksKey(slot), JSON.stringify(filteredCustomList));
+  localStorage.setItem(customTasksKey(slot),JSON.stringify(filteredCustomList));
 
-  const calEl = document.getElementById(slot > 1 ? 'calendar' + slot : 'calendar');
-  calEl?.querySelectorAll('.day[data-day]').forEach(dayCell => {
-    const itemsWrap = dayCell.querySelector('.task-checkbox-items');
+  const calEl=document.getElementById(slot>1?'calendar'+slot:'calendar');
+  calEl?.querySelectorAll('.day[data-day]').forEach(dayCell=>{
+    const itemsWrap=dayCell.querySelector('.task-checkbox-items');
     if(itemsWrap){
-      itemsWrap.querySelectorAll('label').forEach(lab => {
-        const cb = lab.querySelector('input[type="checkbox"]');
-        if(cb && cb.value.trim().toLowerCase() === targetLower) lab.remove();
+      itemsWrap.querySelectorAll('label').forEach(lab=>{
+        const cb=lab.querySelector('input[type="checkbox"]');
+        if(cb&&cb.value.trim().toLowerCase()===targetLower) lab.remove();
       });
     }
 
-    const ta = dayCell.querySelector('textarea');
-    if(ta && !ta.classList.contains('task-note-hidden') && ta.value.trim().toUpperCase() !== 'OFF'){
-      const lines = ta.value.split('\n');
-      const remainingLines = lines.filter(line => line.replace(/^-+/, '').trim().toLowerCase() !== targetLower);
-      if(remainingLines.length !== lines.length){
-        ta.value = remainingLines.join('\n');
+    const ta=dayCell.querySelector('textarea');
+    if(ta&&!ta.classList.contains('task-note-hidden')&&ta.value.trim().toUpperCase()!=='OFF'){
+      const lines=ta.value.split('\n');
+      const remainingLines=lines.filter(line=>line.replace(/^-+/,'').trim().toLowerCase()!==targetLower);
+      if(remainingLines.length!==lines.length){
+        ta.value=remainingLines.join('\n');
         if(!ta.value.trim()) ta.classList.add('task-note-hidden');
       }
     }
 
-    const checkedCount = dayCell.querySelectorAll('.task-checkbox-items input[type="checkbox"]:checked').length;
-    const tgl = dayCell.querySelector('.tasktoggle');
-    if(tgl) tgl.textContent = checkedCount ? 'Choose task ('+checkedCount+' selected) ▼' : 'Choose task ▼';
+    const checkedCount=dayCell.querySelectorAll('.task-checkbox-items input[type="checkbox"]:checked').length;
+    const tgl=dayCell.querySelector('.tasktoggle');
+    if(tgl) tgl.textContent=checkedCount?'Choose task ('+checkedCount+' selected) ▼':'Choose task ▼';
   });
 
   saveLocal();
   showResetToast('Custom task deleted.');
 }
 
-function applyCaseByMode(str, mode){
-  if(mode === 'lower') return str.toLowerCase();
-  if(mode === 'autocap'){
-    return str.toLowerCase().replace(/(^|[\s\-\/(\[])([a-z])/g, (m, sep, ch) => sep + ch.toUpperCase());
+function applyCaseByMode(str,mode){
+  if(mode==='lower') return str.toLowerCase();
+  if(mode==='autocap'){
+    return str.toLowerCase().replace(/(^|[\s\-\/(\[])([a-z])/g,(m,sep,ch)=>sep+ch.toUpperCase());
   }
   return str.toUpperCase();
 }
 
-function renderCalendarInto({ monthId, yearId, titleId, calId, slot }){
-  const m = +document.getElementById(monthId).value;
-  const y = +document.getElementById(yearId).value;
-  const offset = getEffectiveOffset(y, m);
-  const daysInMonth = getDaysInMonth(y, m);
+function renderCalendarInto({monthId,yearId,titleId,calId,slot}){
+  const m=+document.getElementById(monthId).value;
+  const y=+document.getElementById(yearId).value;
+  const offset=getEffectiveOffset(y,m);
+  const daysInMonth=getDaysInMonth(y,m);
 
-  document.getElementById(titleId).innerHTML = 'WORKPLAN for the Month of <strong>'+monthNames[m].toUpperCase()+'</strong> '+y;
+  document.getElementById(titleId).innerHTML='WORKPLAN for the Month of <strong>'+monthNames[m].toUpperCase()+'</strong> '+y;
 
-  const cal = document.getElementById(calId);
-  const frag = document.createDocumentFragment();
+  const cal=document.getElementById(calId);
+  const frag=document.createDocumentFragment();
 
-  ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].forEach(d => {
-    const el = document.createElement('div');
-    el.className = 'dow';
-    el.textContent = d;
+  dowNames.forEach(d=>{
+    const el=document.createElement('div');
+    el.className='dow';
+    el.textContent=d;
     frag.append(el);
   });
 
-  const saved = readJSON(key(slot), {});
-  const savedCustomTasks = readJSON(customTasksKey(slot), []);
-  const availableTasks = getAllTaskOptions(savedCustomTasks);
+  const saved=readJSON(key(slot),{});
+  const savedCustomTasks=readJSON(customTasksKey(slot),[]);
+  const availableTasks=getAllTaskOptions(savedCustomTasks);
 
-  for(let i = 0; i < offset; i++){
-    const filler = document.createElement('div');
-    filler.className = 'day filler';
+  for(let i=0;i<offset;i++){
+    const filler=document.createElement('div');
+    filler.className='day filler';
     frag.append(filler);
   }
 
-  for(let day = 1; day <= daysInMonth; day++){
-    const cell = document.createElement('div');
-    const dowIndex = (offset + day - 1) % 7;
-    cell.className = 'day' + ((dowIndex === 0 || dowIndex === 6) ? ' is-weekend' : '');
-    cell.dataset.day = day;
+  for(let day=1;day<=daysInMonth;day++){
+    const cell=document.createElement('div');
+    const dowIndex=(offset+day-1)%7;
+    cell.className='day'+((dowIndex===0||dowIndex===6)?' is-weekend':'');
+    cell.dataset.day=day;
 
-    const n = document.createElement('div');
-    n.className = 'daynum';
-    n.contentEditable = 'true';
-    n.textContent = saved[day]?.number ?? day;
-    n.oninput = () => saveLocal();
+    const n=document.createElement('div');
+    n.className='daynum';
+    n.contentEditable='true';
+    n.textContent=saved[day]?.number??day;
+    n.oninput=()=>saveLocal();
 
-    const headrow = document.createElement('div');
-    headrow.className = 'dayhead';
+    const headrow=document.createElement('div');
+    headrow.className='dayhead';
     headrow.append(n);
 
-    const shiftWrap = document.createElement('div');
-    shiftWrap.className = 'shift-pick';
+    const shiftWrap=document.createElement('div');
+    shiftWrap.className='shift-pick';
 
-    const shift = document.createElement('input');
-    shift.type = 'hidden';
-    shift.className = 'shift-select';
-    const rawSavedShift = saved[day]?.shift || '';
-    shift.value = rawSavedShift.toUpperCase() === 'DAYOFF' ? 'DAYOFF' : rawSavedShift;
+    const shift=document.createElement('input');
+    shift.type='hidden';
+    shift.className='shift-select';
+    const rawSavedShift=saved[day]?.shift||'';
+    shift.value=rawSavedShift.toUpperCase()==='DAYOFF'?'DAYOFF':rawSavedShift;
 
-    const shiftToggle = document.createElement('button');
-    shiftToggle.type = 'button';
-    shiftToggle.className = 'shift-toggle';
-    shiftToggle.textContent = (shift.value || 'SHIFT') + ' ▾';
-    shiftToggle.title = shift.value || 'Choose shift';
-    shiftToggle.classList.toggle('is-dayoff', shift.value === 'DAYOFF');
+    const shiftToggle=document.createElement('button');
+    shiftToggle.type='button';
+    shiftToggle.className='shift-toggle';
+    shiftToggle.textContent=(shift.value||'SHIFT')+' ▾';
+    shiftToggle.title=shift.value||'Choose shift';
+    shiftToggle.classList.toggle('is-dayoff',shift.value==='DAYOFF');
 
-    const shiftMenu = document.createElement('div');
-    shiftMenu.className = 'shift-menu';
+    const shiftMenu=document.createElement('div');
+    shiftMenu.className='shift-menu';
 
-    const hasShiftBoxBelow = (day + 7) <= daysInMonth;
-    let shiftIncludeBelowCb = null;
+    const hasShiftBoxBelow=(day+7)<=daysInMonth;
+    let shiftIncludeBelowCb=null;
     if(hasShiftBoxBelow){
-      const shiftStickyHdr = document.createElement('div');
-      shiftStickyHdr.className = 'shift-sticky-header';
-      shiftStickyHdr.onclick = (e) => e.stopPropagation();
+      const shiftStickyHdr=document.createElement('div');
+      shiftStickyHdr.className='shift-sticky-header';
+      shiftStickyHdr.onclick=(e)=>e.stopPropagation();
 
-      const shiftBelowBar = document.createElement('label');
-      shiftBelowBar.className = 'shift-include-below-bar';
+      const shiftBelowBar=document.createElement('label');
+      shiftBelowBar.className='shift-include-below-bar';
 
-      shiftIncludeBelowCb = document.createElement('input');
-      shiftIncludeBelowCb.type = 'checkbox';
-      shiftIncludeBelowCb.className = 'shift-include-below-cb';
-      shiftIncludeBelowCb.style.cssText = 'margin:0;accent-color:var(--accent);cursor:pointer;';
-      shiftIncludeBelowCb.checked = typeof saved[day]?.shiftIncludeBelow === 'boolean'
-        ? saved[day].shiftIncludeBelow
-        : (day <= 7);
-      shiftIncludeBelowCb.onchange = (e) => {
+      shiftIncludeBelowCb=document.createElement('input');
+      shiftIncludeBelowCb.type='checkbox';
+      shiftIncludeBelowCb.className='shift-include-below-cb';
+      shiftIncludeBelowCb.style.cssText='margin:0;accent-color:var(--accent);cursor:pointer;';
+      shiftIncludeBelowCb.checked=typeof saved[day]?.shiftIncludeBelow==='boolean'
+        ?saved[day].shiftIncludeBelow
+        :(day<=7);
+      shiftIncludeBelowCb.onchange=(e)=>{
         e.stopPropagation();
         saveLocal();
       };
 
-      const shiftBelowTxt = document.createElement('span');
-      shiftBelowTxt.textContent = (day <= 7)
-        ? 'Auto-include boxes below (column)'
-        : 'Include succeeding boxes below';
-      shiftBelowBar.append(shiftIncludeBelowCb, shiftBelowTxt);
+      const shiftBelowTxt=document.createElement('span');
+      shiftBelowTxt.textContent=(day<=7)
+        ?'Auto-include boxes below (column)'
+        :'Include succeeding boxes below';
+      shiftBelowBar.append(shiftIncludeBelowCb,shiftBelowTxt);
       shiftStickyHdr.append(shiftBelowBar);
       shiftMenu.append(shiftStickyHdr);
     }
 
-    const shiftChoices = [
-      {val: '', label: 'NONE'},
-      {val: 'DAYOFF', label: 'DAYOFF'},
-      {val: 'MORNING SHIFT (7AM-4PM)', label: 'MORNING SHIFT (7AM-4PM)'},
-      {val: 'SWING SHIFT (3PM-12MN)', label: 'SWING SHIFT (3PM-12MN)'},
-      {val: 'STRAIGHT-DUTY (7AM-12MN)', label: 'STRAIGHT-DUTY (7AM-12MN)'}
-    ];
-
-    shiftChoices.forEach(ch => {
-      const item = document.createElement('button');
-      item.type = 'button';
-      item.className = 'shift-menu-item' + (ch.val === 'DAYOFF' ? ' is-dayoff-opt' : '') + (shift.value === ch.val ? ' active' : '');
-      item.dataset.val = ch.val;
-      item.textContent = ch.label;
-      item.onclick = (e) => {
+    shiftChoices.forEach(ch=>{
+      const item=document.createElement('button');
+      item.type='button';
+      item.className='shift-menu-item'+(ch.val==='DAYOFF'?' is-dayoff-opt':'')+(shift.value===ch.val?' active':'');
+      item.dataset.val=ch.val;
+      item.textContent=ch.label;
+      item.onclick=(e)=>{
         e.stopPropagation();
-        shift.value = ch.val;
+        shift.value=ch.val;
         shiftWrap.classList.remove('dropdown-open');
         cell.classList.remove('dropdown-open');
-        shiftMenu.style.display = 'none';
-        if(typeof shift.onchange === 'function') shift.onchange();
+        shiftMenu.style.display='none';
+        if(typeof shift.onchange==='function') shift.onchange();
       };
       shiftMenu.append(item);
     });
 
-    shiftToggle.onclick = (e) => {
+    shiftToggle.onclick=(e)=>{
       e.stopPropagation();
-      const willOpen = !shiftWrap.classList.contains('dropdown-open');
+      const willOpen=!shiftWrap.classList.contains('dropdown-open');
       closeAllOpenPickers();
       if(willOpen){
-        positionShiftMenu(shiftToggle, shiftMenu, shiftWrap, cell);
-        requestAnimationFrame(() => positionShiftMenu(shiftToggle, shiftMenu, shiftWrap, cell));
+        positionShiftMenu(shiftToggle,shiftMenu,shiftWrap,cell);
+        requestAnimationFrame(()=>positionShiftMenu(shiftToggle,shiftMenu,shiftWrap,cell));
       }
     };
 
-    shiftWrap.append(shift, shiftToggle, shiftMenu);
+    shiftWrap.append(shift,shiftToggle,shiftMenu);
 
-    const pick = document.createElement('div');
-    pick.className = 'taskpick';
+    const pick=document.createElement('div');
+    pick.className='taskpick';
 
-    const summary = document.createElement('button');
-    summary.type = 'button';
-    summary.className = 'tasktoggle';
-    const initialSelected = saved[day]?.selectedTasks || [];
-    summary.textContent = initialSelected.length ? 'Choose task ('+initialSelected.length+' selected) ▼' : 'Choose task ▼';
+    const summary=document.createElement('button');
+    summary.type='button';
+    summary.className='tasktoggle';
+    const initialSelected=saved[day]?.selectedTasks||[];
+    summary.textContent=initialSelected.length?'Choose task ('+initialSelected.length+' selected) ▼':'Choose task ▼';
     pick.append(summary);
 
-    const list = document.createElement('div');
-    list.className = 'tasklist';
-    list.style.display = 'none';
+    const list=document.createElement('div');
+    list.className='tasklist';
+    list.style.display='none';
     pick.append(list);
 
-    const caseModes = ['upper', 'lower', 'autocap'];
-    let caseMode = saved[day]?.caseMode && caseModes.includes(saved[day].caseMode) ? saved[day].caseMode : 'upper';
-    cell.dataset.caseMode = caseMode;
+    const caseModes=['upper','lower','autocap'];
+    let caseMode=saved[day]?.caseMode&&caseModes.includes(saved[day].caseMode)?saved[day].caseMode:'upper';
+    cell.dataset.caseMode=caseMode;
 
-    const stickyHeader = document.createElement('div');
-    stickyHeader.className = 'task-sticky-header';
+    const stickyHeader=document.createElement('div');
+    stickyHeader.className='task-sticky-header';
 
-    const topBar = document.createElement('div');
-    topBar.className = 'task-top-bar';
+    const topBar=document.createElement('div');
+    topBar.className='task-top-bar';
 
-    const caseBtn = document.createElement('button');
-    caseBtn.type = 'button';
-    caseBtn.className = 'case-toggle-btn';
-    caseBtn.title = 'Cycle UPPERCASE / LOWERCASE / AUTOCAPITALIZE';
+    const caseBtn=document.createElement('button');
+    caseBtn.type='button';
+    caseBtn.className='case-toggle-btn';
+    caseBtn.title='Cycle UPPERCASE / LOWERCASE / AUTOCAPITALIZE';
 
     function syncCaseBtnUI(){
-      caseBtn.classList.remove('is-upper', 'is-lower', 'is-autocap');
-      if(caseMode === 'lower'){
+      caseBtn.classList.remove('is-upper','is-lower','is-autocap');
+      if(caseMode==='lower'){
         caseBtn.classList.add('is-lower');
-        caseBtn.textContent = 'LOWERCASE';
-      } else if(caseMode === 'autocap'){
+        caseBtn.textContent='LOWERCASE';
+      }else if(caseMode==='autocap'){
         caseBtn.classList.add('is-autocap');
-        caseBtn.textContent = 'AUTOCAPITALIZE';
-      } else {
+        caseBtn.textContent='AUTOCAPITALIZE';
+      }else{
         caseBtn.classList.add('is-upper');
-        caseBtn.textContent = 'UPPERCASE';
+        caseBtn.textContent='UPPERCASE';
       }
     }
     syncCaseBtnUI();
 
-    const clearBtn = document.createElement('button');
-    clearBtn.type = 'button';
-    clearBtn.className = 'clear-tasks-btn';
-    clearBtn.textContent = 'Clear';
+    const clearBtn=document.createElement('button');
+    clearBtn.type='button';
+    clearBtn.className='clear-tasks-btn';
+    clearBtn.textContent='Clear';
 
-    const apply = document.createElement('button');
-    apply.type = 'button';
-    apply.className = 'apply-btn';
-    apply.textContent = 'Apply';
+    const apply=document.createElement('button');
+    apply.type='button';
+    apply.className='apply-btn';
+    apply.textContent='Apply';
 
-    topBar.append(caseBtn, clearBtn, apply);
+    topBar.append(caseBtn,clearBtn,apply);
     stickyHeader.append(topBar);
 
-    const hasBoxBelow = (day + 7) <= daysInMonth;
-    let includeBelowCb = null;
+    const hasBoxBelow=(day+7)<=daysInMonth;
+    let includeBelowCb=null;
     if(hasBoxBelow){
-      const belowBar = document.createElement('label');
-      belowBar.className = 'include-below-bar';
-      includeBelowCb = document.createElement('input');
-      includeBelowCb.type = 'checkbox';
-      includeBelowCb.className = 'include-below-cb';
-      includeBelowCb.checked = typeof saved[day]?.includeBelow === 'boolean'
-        ? saved[day].includeBelow
-        : (day <= 7);
-      includeBelowCb.onchange = () => saveLocal();
-      const belowTxt = document.createElement('span');
-      belowTxt.className = 'custom-task-text';
-      belowTxt.textContent = (day <= 7)
-        ? 'Auto-include boxes below (column)'
-        : 'Include succeeding boxes below';
-      belowBar.append(includeBelowCb, belowTxt);
+      const belowBar=document.createElement('label');
+      belowBar.className='include-below-bar';
+      includeBelowCb=document.createElement('input');
+      includeBelowCb.type='checkbox';
+      includeBelowCb.className='include-below-cb';
+      includeBelowCb.checked=typeof saved[day]?.includeBelow==='boolean'
+        ?saved[day].includeBelow
+        :(day<=7);
+      includeBelowCb.onchange=()=>saveLocal();
+      const belowTxt=document.createElement('span');
+      belowTxt.className='custom-task-text';
+      belowTxt.textContent=(day<=7)
+        ?'Auto-include boxes below (column)'
+        :'Include succeeding boxes below';
+      belowBar.append(includeBelowCb,belowTxt);
       stickyHeader.append(belowBar);
     }
 
     list.append(stickyHeader);
 
-    summary.onclick = () => {
-      const isHidden = list.style.display === 'none';
+    summary.onclick=()=>{
+      const isHidden=list.style.display==='none';
       closeAllOpenPickers();
       if(isHidden){
-        list.style.display = 'block';
+        list.style.display='block';
         pick.classList.add('dropdown-open');
         cell.classList.add('dropdown-open');
-        positionTaskDropdown(summary, list, pick);
-        requestAnimationFrame(() => positionTaskDropdown(summary, list, pick));
+        positionTaskDropdown(summary,list,pick);
+        requestAnimationFrame(()=>positionTaskDropdown(summary,list,pick));
       }
     };
 
-    const itemsContainer = document.createElement('div');
-    itemsContainer.className = 'task-checkbox-items';
-    const taskRowsFrag = document.createDocumentFragment();
-    availableTasks.forEach(task => {
-      taskRowsFrag.append(createTaskOptionRow(task, initialSelected.includes(task), slot));
+    const itemsContainer=document.createElement('div');
+    itemsContainer.className='task-checkbox-items';
+    const taskRowsFrag=document.createDocumentFragment();
+    availableTasks.forEach(task=>{
+      taskRowsFrag.append(createTaskOptionRow(task,initialSelected.includes(task),slot));
     });
     itemsContainer.append(taskRowsFrag);
     list.append(itemsContainer);
 
-    const limitNotice = document.createElement('div');
-    limitNotice.className = 'dropdown-limit-notice';
-    limitNotice.textContent = 'Maximum of 7 tasks only.';
+    const limitNotice=document.createElement('div');
+    limitNotice.className='dropdown-limit-notice';
+    limitNotice.textContent='Maximum of 7 tasks only.';
     list.append(limitNotice);
 
-    const customAddRow = document.createElement('div');
-    customAddRow.className = 'custom-task-add-row';
+    const customAddRow=document.createElement('div');
+    customAddRow.className='custom-task-add-row';
 
-    const customInput = document.createElement('input');
-    customInput.type = 'text';
-    customInput.className = 'custom-task-input';
-    customInput.placeholder = 'Add custom task…';
+    const customInput=document.createElement('input');
+    customInput.type='text';
+    customInput.className='custom-task-input';
+    customInput.placeholder='Add custom task…';
 
-    const customAddBtn = document.createElement('button');
-    customAddBtn.type = 'button';
-    customAddBtn.className = 'custom-task-btn';
-    customAddBtn.textContent = '+ Add';
+    const customAddBtn=document.createElement('button');
+    customAddBtn.type='button';
+    customAddBtn.className='custom-task-btn';
+    customAddBtn.textContent='+ Add';
 
     function addCustomTask(){
-      const rawCustom = customInput.value.trim();
+      const rawCustom=customInput.value.trim();
       if(!rawCustom) return;
-      const checkedCount = itemsContainer.querySelectorAll('input[type="checkbox"]:checked').length;
-      if(checkedCount >= 7){
+      const checkedCount=itemsContainer.querySelectorAll('input[type="checkbox"]:checked').length;
+      if(checkedCount>=7){
         showResetToast('Maximum of 7 tasks only.');
         return;
       }
 
-      const existingRow = [...itemsContainer.querySelectorAll('input[type="checkbox"]')].find(
-        c => c.value.toLowerCase() === rawCustom.toLowerCase()
+      const existingRow=[...itemsContainer.querySelectorAll('input[type="checkbox"]')].find(
+        c=>c.value.toLowerCase()===rawCustom.toLowerCase()
       );
 
       if(existingRow){
-        existingRow.checked = true;
-      } else {
-        const currentCustomList = readJSON(customTasksKey(slot), []);
-        if(!currentCustomList.some(t => t.toLowerCase() === rawCustom.toLowerCase())){
+        existingRow.checked=true;
+      }else{
+        const currentCustomList=readJSON(customTasksKey(slot),[]);
+        if(!currentCustomList.some(t=>t.toLowerCase()===rawCustom.toLowerCase())){
           currentCustomList.push(rawCustom);
-          localStorage.setItem(customTasksKey(slot), JSON.stringify(currentCustomList));
+          localStorage.setItem(customTasksKey(slot),JSON.stringify(currentCustomList));
         }
-        cal.querySelectorAll('.day[data-day]').forEach(otherDay => {
-          const otherItems = otherDay.querySelector('.task-checkbox-items');
+        cal.querySelectorAll('.day[data-day]').forEach(otherDay=>{
+          const otherItems=otherDay.querySelector('.task-checkbox-items');
           if(!otherItems) return;
-          const matchCb = [...otherItems.querySelectorAll('input[type="checkbox"]')].find(
-            c => c.value.toLowerCase() === rawCustom.toLowerCase()
+          const matchCb=[...otherItems.querySelectorAll('input[type="checkbox"]')].find(
+            c=>c.value.toLowerCase()===rawCustom.toLowerCase()
           );
           if(!matchCb){
-            otherItems.append(createTaskOptionRow(rawCustom, otherDay === cell, slot));
-          } else if(otherDay === cell){
-            matchCb.checked = true;
+            otherItems.append(createTaskOptionRow(rawCustom,otherDay===cell,slot));
+          }else if(otherDay===cell){
+            matchCb.checked=true;
           }
         });
       }
 
-      customInput.value = '';
-      const newCount = itemsContainer.querySelectorAll('input[type="checkbox"]:checked').length;
-      summary.textContent = newCount ? 'Choose task ('+newCount+' selected) ▼' : 'Choose task ▼';
+      customInput.value='';
+      const newCount=itemsContainer.querySelectorAll('input[type="checkbox"]:checked').length;
+      summary.textContent=newCount?'Choose task ('+newCount+' selected) ▼':'Choose task ▼';
       saveLocal();
     }
 
-    customAddBtn.onclick = (e) => {
+    customAddBtn.onclick=(e)=>{
       e.stopPropagation();
       addCustomTask();
     };
-    customInput.onkeydown = (e) => {
-      if(e.key === 'Enter'){
+    customInput.onkeydown=(e)=>{
+      if(e.key==='Enter'){
         e.preventDefault();
         addCustomTask();
       }
     };
 
-    customAddRow.append(customInput, customAddBtn);
+    customAddRow.append(customInput,customAddBtn);
     list.append(customAddRow);
 
-    const ta = document.createElement('textarea');
-    ta.placeholder = 'Shift / task / notes…';
-    ta.value = saved[day]?.text || '';
-    if(shift.value === 'DAYOFF' || ta.value.trim().toUpperCase() === 'OFF'){
-      ta.value = 'OFF';
-      ta.style.color = 'red';
-      ta.style.fontWeight = '700';
-      ta.style.textAlign = 'center';
-    } else if(!ta.value.trim()){
+    const ta=document.createElement('textarea');
+    ta.placeholder='Shift / task / notes…';
+    ta.value=saved[day]?.text||'';
+    if(shift.value==='DAYOFF'||ta.value.trim().toUpperCase()==='OFF'){
+      ta.value='OFF';
+      ta.style.color='red';
+      ta.style.fontWeight='700';
+      ta.style.textAlign='center';
+    }else if(!ta.value.trim()){
       ta.classList.add('task-note-hidden');
     }
 
     function applyTaskCaseNow(){
-      const currentAlign = document.getElementById('textAlign').value || 'left';
-      const applyBelow = hasBoxBelow && includeBelowCb ? includeBelowCb.checked : false;
-      const step = applyBelow ? 7 : (daysInMonth + 1);
+      const currentAlign=document.getElementById('textAlign').value||'left';
+      const applyBelow=hasBoxBelow&&includeBelowCb?includeBelowCb.checked:false;
+      const step=applyBelow?7:(daysInMonth+1);
 
-      for(let targetDay = day; targetDay <= daysInMonth; targetDay += step){
-        const targetCell = cal.querySelector('.day[data-day="'+targetDay+'"]');
-        const targetTa = targetCell?.querySelector('textarea');
+      for(let targetDay=day;targetDay<=daysInMonth;targetDay+=step){
+        const targetCell=cal.querySelector('.day[data-day="'+targetDay+'"]');
+        const targetTa=targetCell?.querySelector('textarea');
         if(!targetTa) continue;
-        targetCell.dataset.caseMode = caseMode;
-        const currentVal = targetTa.value.trim();
-        if(!currentVal || currentVal.toUpperCase() === 'OFF') continue;
+        targetCell.dataset.caseMode=caseMode;
+        const currentVal=targetTa.value.trim();
+        if(!currentVal||currentVal.toUpperCase()==='OFF') continue;
 
-        targetTa.value = currentVal.split('\n').map(line => applyCaseByMode(line, caseMode)).join('\n');
+        targetTa.value=currentVal.split('\n').map(line=>applyCaseByMode(line,caseMode)).join('\n');
         targetTa.classList.remove('task-note-hidden');
-        targetTa.style.color = '';
-        targetTa.style.fontWeight = '';
-        targetTa.style.textAlign = currentAlign;
+        targetTa.style.color='';
+        targetTa.style.fontWeight='';
+        targetTa.style.textAlign=currentAlign;
       }
       saveLocal();
     }
 
-    caseBtn.onclick = (e) => {
+    caseBtn.onclick=(e)=>{
       e.stopPropagation();
-      const nextIdx = (caseModes.indexOf(caseMode) + 1) % caseModes.length;
-      caseMode = caseModes[nextIdx];
-      cell.dataset.caseMode = caseMode;
+      const nextIdx=(caseModes.indexOf(caseMode)+1)%caseModes.length;
+      caseMode=caseModes[nextIdx];
+      cell.dataset.caseMode=caseMode;
       syncCaseBtnUI();
       applyTaskCaseNow();
     };
 
-    clearBtn.onclick = (e) => {
+    clearBtn.onclick=(e)=>{
       e.stopPropagation();
-      itemsContainer.querySelectorAll('input[type="checkbox"]').forEach(c => { c.checked = false; });
-      summary.textContent = 'Choose task ▼';
-      if(ta.value.trim().toUpperCase() !== 'OFF'){
-        ta.value = '';
+      itemsContainer.querySelectorAll('input[type="checkbox"]').forEach(c=>{c.checked=false;});
+      summary.textContent='Choose task ▼';
+      if(ta.value.trim().toUpperCase()!=='OFF'){
+        ta.value='';
         ta.classList.add('task-note-hidden');
       }
       saveLocal();
     };
 
-    shift.onchange = () => {
-      const val = shift.value;
-      const fillColumn = hasShiftBoxBelow && shiftIncludeBelowCb ? shiftIncludeBelowCb.checked : false;
-      const step = fillColumn ? 7 : (daysInMonth + 1);
-      for(let targetDay = day; targetDay <= daysInMonth; targetDay += step){
-        const targetCell = cal.querySelector('.day[data-day="'+targetDay+'"]');
-        const targetShift = targetCell?.querySelector('.shift-select');
-        const targetTa = targetCell?.querySelector('textarea');
-        if(targetShift && targetTa){
-          setShiftUI(targetCell, val);
-          applyDayoffAppearance(targetShift, targetTa);
-          if(val === 'DAYOFF'){
-            targetCell.querySelectorAll('.task-checkbox-items input[type="checkbox"]').forEach(b => { b.checked = false; });
-            const tgl = targetCell.querySelector('.tasktoggle');
-            if(tgl) tgl.textContent = 'Choose task ▼';
+    shift.onchange=()=>{
+      const val=shift.value;
+      const fillColumn=hasShiftBoxBelow&&shiftIncludeBelowCb?shiftIncludeBelowCb.checked:false;
+      const step=fillColumn?7:(daysInMonth+1);
+      for(let targetDay=day;targetDay<=daysInMonth;targetDay+=step){
+        const targetCell=cal.querySelector('.day[data-day="'+targetDay+'"]');
+        const targetShift=targetCell?.querySelector('.shift-select');
+        const targetTa=targetCell?.querySelector('textarea');
+        if(targetShift&&targetTa){
+          setShiftUI(targetCell,val);
+          applyDayoffAppearance(targetShift,targetTa);
+          if(val==='DAYOFF'){
+            targetCell.querySelectorAll('.task-checkbox-items input[type="checkbox"]').forEach(b=>{b.checked=false;});
+            const tgl=targetCell.querySelector('.tasktoggle');
+            if(tgl) tgl.textContent='Choose task ▼';
           }
         }
       }
       saveLocal();
     };
 
-    apply.onclick = () => {
-      const raw = [...itemsContainer.querySelectorAll('input[type="checkbox"]:checked')].map(c => c.value);
-      const selected = raw.map(t => applyCaseByMode(t, caseMode));
-      const currentAlign = document.getElementById('textAlign').value || 'left';
+    apply.onclick=()=>{
+      const raw=[...itemsContainer.querySelectorAll('input[type="checkbox"]:checked')].map(c=>c.value);
+      const selected=raw.map(t=>applyCaseByMode(t,caseMode));
+      const currentAlign=document.getElementById('textAlign').value||'left';
 
       if(selected.length){
-        const bundle = selected.map(t => '-' + t).join('\n');
-        const applyBelow = hasBoxBelow && includeBelowCb ? includeBelowCb.checked : false;
-        const step = applyBelow ? 7 : (daysInMonth + 1);
-        for(let targetDay = day; targetDay <= daysInMonth; targetDay += step){
-          const targetCell = cal.querySelector('.day[data-day="'+targetDay+'"]');
-          const target = targetCell?.querySelector('textarea');
-          const targetShiftVal = (targetCell?.querySelector('.shift-select')?.value || '').toUpperCase();
+        const bundle=selected.map(t=>'-'+t).join('\n');
+        const applyBelow=hasBoxBelow&&includeBelowCb?includeBelowCb.checked:false;
+        const step=applyBelow?7:(daysInMonth+1);
+        for(let targetDay=day;targetDay<=daysInMonth;targetDay+=step){
+          const targetCell=cal.querySelector('.day[data-day="'+targetDay+'"]');
+          const target=targetCell?.querySelector('textarea');
+          const targetShiftVal=(targetCell?.querySelector('.shift-select')?.value||'').toUpperCase();
           if(target){
-            const existing = target.value.trim().toUpperCase();
-            const isDayOff = targetShiftVal === 'DAYOFF' || existing === 'OFF' || existing.split(/\r?\n/).some(line => line.trim() === 'OFF');
-            if(targetDay !== day && isDayOff) continue;
+            const existing=target.value.trim().toUpperCase();
+            const isDayOff=targetShiftVal==='DAYOFF'||existing==='OFF'||existing.split(/\r?\n/).some(line=>line.trim()==='OFF');
+            if(targetDay!==day&&isDayOff) continue;
 
-            if(targetDay === day && targetShiftVal === 'DAYOFF'){
-              setShiftUI(targetCell, '');
+            if(targetDay===day&&targetShiftVal==='DAYOFF'){
+              setShiftUI(targetCell,'');
             }
 
-            targetCell.dataset.caseMode = caseMode;
+            targetCell.dataset.caseMode=caseMode;
             target.classList.remove('task-note-hidden');
-            target.value = bundle;
-            target.style.color = '';
-            target.style.fontWeight = '';
-            target.style.textAlign = currentAlign;
+            target.value=bundle;
+            target.style.color='';
+            target.style.fontWeight='';
+            target.style.textAlign=currentAlign;
 
-            const targetToggle = targetCell.querySelector('.tasktoggle');
-            if(targetToggle) targetToggle.textContent = 'Choose task ('+raw.length+' selected) ▼';
+            const targetToggle=targetCell.querySelector('.tasktoggle');
+            if(targetToggle) targetToggle.textContent='Choose task ('+raw.length+' selected) ▼';
 
-            targetCell.querySelectorAll('.task-checkbox-items input[type="checkbox"]').forEach(box => {
-              box.checked = raw.some(sel => sel.toLowerCase() === box.value.toLowerCase());
+            targetCell.querySelectorAll('.task-checkbox-items input[type="checkbox"]').forEach(box=>{
+              box.checked=raw.some(sel=>sel.toLowerCase()===box.value.toLowerCase());
             });
           }
         }
-      } else {
-        ta.value = '';
-        ta.style.color = '';
-        ta.style.fontWeight = '';
-        ta.style.textAlign = currentAlign;
+      }else{
+        ta.value='';
+        ta.style.color='';
+        ta.style.fontWeight='';
+        ta.style.textAlign=currentAlign;
         ta.classList.add('task-note-hidden');
-        summary.textContent = 'Choose task ▼';
+        summary.textContent='Choose task ▼';
       }
 
-      list.style.display = 'none';
-      pick.classList.remove('dropdown-open', 'align-left-edge');
+      list.style.display='none';
+      pick.classList.remove('dropdown-open','align-left-edge');
       cell.classList.remove('dropdown-open');
       saveLocal();
     };
 
-    ta.oninput = () => {
+    ta.oninput=()=>{
       ta.classList.remove('task-note-hidden');
-      const isOff = ta.value.trim().toUpperCase() === 'OFF';
-      ta.style.color = isOff ? 'red' : '';
-      ta.style.fontWeight = isOff ? '700' : '';
-      ta.style.textAlign = isOff ? 'center' : (document.getElementById('textAlign').value || 'left');
+      const isOff=ta.value.trim().toUpperCase()==='OFF';
+      ta.style.color=isOff?'red':'';
+      ta.style.fontWeight=isOff?'700':'';
+      ta.style.textAlign=isOff?'center':(document.getElementById('textAlign').value||'left');
       saveLocal();
     };
 
     headrow.append(shiftWrap);
-    cell.append(headrow, pick, ta);
+    cell.append(headrow,pick,ta);
     frag.append(cell);
   }
 
-  const totalCells = offset + daysInMonth;
-  const trailingCount = (7 - (totalCells % 7)) % 7;
-  for(let i = 0; i < trailingCount; i++){
-    const filler = document.createElement('div');
-    filler.className = 'day filler';
+  const totalCells=offset+daysInMonth;
+  const trailingCount=(7-(totalCells%7))%7;
+  for(let i=0;i<trailingCount;i++){
+    const filler=document.createElement('div');
+    filler.className='day filler';
     frag.append(filler);
   }
 
@@ -4268,40 +3507,40 @@ function renderCalendarInto({ monthId, yearId, titleId, calId, slot }){
 }
 
 function renderSignaturesInto(sigContainerId){
-  const sig = document.getElementById(sigContainerId);
+  const sig=document.getElementById(sigContainerId);
   if(!sig) return;
-  sig.innerHTML =
-    '<div class="signature"><div contenteditable="true" oninput="saveSignatures()">Prepared by:</div><div class="name" contenteditable="true" oninput="handleSignatoryNameInput(this)">FULLNAME</div><div class="role" contenteditable="true" oninput="saveSignatures()">Position</div></div>' +
+  sig.innerHTML=
+    '<div class="signature"><div contenteditable="true" oninput="saveSignatures()">Prepared by:</div><div class="name" contenteditable="true" oninput="handleSignatoryNameInput(this)">FULLNAME</div><div class="role" contenteditable="true" oninput="saveSignatures()">Position</div></div>'+
     '<div class="signature"><div contenteditable="true" oninput="saveSignatures()">Noted by:</div><div class="name" contenteditable="true" oninput="handleSignatoryNameInput(this)">DIVINA P. SILOS</div><div class="role" contenteditable="true" oninput="saveSignatures()">Center Head</div></div>';
 
-  const savedSig = readJSON('workplan-signatures', [['Prepared by:','FULLNAME','Position'],['Noted by:','DIVINA P. SILOS','Center Head']]);
+  const savedSig=readJSON('workplan-signatures',[['Prepared by:','FULLNAME','Position'],['Noted by:','DIVINA P. SILOS','Center Head']]);
   if(Array.isArray(savedSig[0])){
-    sig.querySelectorAll('.signature').forEach((f, i) =>
-      f.querySelectorAll('[contenteditable]').forEach((el, j) => {
-        const defaultVal = (i === 0 && j === 1) ? 'FULLNAME' : ((i === 0 && j === 2) ? 'Position' : ((i === 1 && j === 1) ? 'DIVINA P. SILOS' : el.textContent));
-        const val = savedSig[i]?.[j] || defaultVal;
-        el.textContent = (j === 1) ? val.toUpperCase() : val;
+    sig.querySelectorAll('.signature').forEach((f,i)=>
+      f.querySelectorAll('[contenteditable]').forEach((el,j)=>{
+        const defaultVal=(i===0&&j===1)?'FULLNAME':((i===0&&j===2)?'Position':((i===1&&j===1)?'DIVINA P. SILOS':el.textContent));
+        const val=savedSig[i]?.[j]||defaultVal;
+        el.textContent=(j===1)?val.toUpperCase():val;
       })
     );
   }
 }
 
 function syncAllSignatureBlocks(sourceEl){
-  const allSigs = document.querySelectorAll('.signatures');
+  const allSigs=document.querySelectorAll('.signatures');
   if(!sourceEl) return;
-  const sourceSigCard = sourceEl.closest('.signature');
-  const allCardsInSource = sourceSigCard ? Array.from(sourceSigCard.parentElement.children) : [];
-  const cardIdx = sourceSigCard ? allCardsInSource.indexOf(sourceSigCard) : -1;
-  const editablesInCard = sourceSigCard ? Array.from(sourceSigCard.querySelectorAll('[contenteditable]')) : [];
-  const fieldIdx = editablesInCard.indexOf(sourceEl);
+  const sourceSigCard=sourceEl.closest('.signature');
+  const allCardsInSource=sourceSigCard?Array.from(sourceSigCard.parentElement.children):[];
+  const cardIdx=sourceSigCard?allCardsInSource.indexOf(sourceSigCard):-1;
+  const editablesInCard=sourceSigCard?Array.from(sourceSigCard.querySelectorAll('[contenteditable]')):[];
+  const fieldIdx=editablesInCard.indexOf(sourceEl);
 
-  if(cardIdx >= 0 && fieldIdx >= 0){
-    allSigs.forEach(sigGroup => {
-      const targetCard = sigGroup.children[cardIdx];
-      const targetEditables = targetCard ? targetCard.querySelectorAll('[contenteditable]') : [];
-      const targetEl = targetEditables[fieldIdx];
-      if(targetEl && targetEl !== sourceEl && targetEl.textContent !== sourceEl.textContent){
-        targetEl.textContent = sourceEl.textContent;
+  if(cardIdx>=0&&fieldIdx>=0){
+    allSigs.forEach(sigGroup=>{
+      const targetCard=sigGroup.children[cardIdx];
+      const targetEditables=targetCard?targetCard.querySelectorAll('[contenteditable]'):[];
+      const targetEl=targetEditables[fieldIdx];
+      if(targetEl&&targetEl!==sourceEl&&targetEl.textContent!==sourceEl.textContent){
+        targetEl.textContent=sourceEl.textContent;
       }
     });
   }
@@ -4310,44 +3549,44 @@ function syncAllSignatureBlocks(sourceEl){
 function renderExtraCalendar(idx){
   updateCalendarSeparatorMonth(idx);
   renderCalendarInto({
-    monthId: 'month' + idx,
-    yearId: 'year' + idx,
-    titleId: 'title' + idx,
-    calId: 'calendar' + idx,
-    slot: idx
+    monthId:'month'+idx,
+    yearId:'year'+idx,
+    titleId:'title'+idx,
+    calId:'calendar'+idx,
+    slot:idx
   });
-  renderSignaturesInto('signatures' + idx);
-  const savedAlign = localStorage.getItem('workplan-text-align') || 'left';
-  document.querySelectorAll('#calendar' + idx + ' .day textarea').forEach(t => {
-    if(t.value.trim().toUpperCase() !== 'OFF') t.style.textAlign = savedAlign;
+  renderSignaturesInto('signatures'+idx);
+  const savedAlign=localStorage.getItem('workplan-text-align')||'left';
+  document.querySelectorAll('#calendar'+idx+' .day textarea').forEach(t=>{
+    if(t.value.trim().toUpperCase()!=='OFF') t.style.textAlign=savedAlign;
   });
   updateDashboardStats();
 }
 
 function render(){
   renderCalendarInto({
-    monthId: 'month',
-    yearId: 'year',
-    titleId: 'title',
-    calId: 'calendar',
-    slot: 1
+    monthId:'month',
+    yearId:'year',
+    titleId:'title',
+    calId:'calendar',
+    slot:1
   });
 
-  let sig = document.getElementById('signatures');
+  let sig=document.getElementById('signatures');
   if(!sig){
-    sig = document.createElement('div');
-    sig.id = 'signatures';
-    sig.className = 'signatures';
+    sig=document.createElement('div');
+    sig.id='signatures';
+    sig.className='signatures';
     document.getElementById('calendar').closest('.sheet-card').appendChild(sig);
   }
   renderSignaturesInto('signatures');
 
-  const savedAlign = localStorage.getItem('workplan-text-align') || 'left';
-  document.getElementById('textAlign').value = savedAlign;
+  const savedAlign=localStorage.getItem('workplan-text-align')||'left';
+  document.getElementById('textAlign').value=savedAlign;
   syncTextAlignTap(savedAlign);
-  document.documentElement.style.setProperty('--workplan-align', savedAlign);
-  document.querySelectorAll('.day textarea').forEach(t => {
-    if(t.value.trim().toUpperCase() !== 'OFF') t.style.textAlign = savedAlign;
+  document.documentElement.style.setProperty('--workplan-align',savedAlign);
+  document.querySelectorAll('.day textarea').forEach(t=>{
+    if(t.value.trim().toUpperCase()!=='OFF') t.style.textAlign=savedAlign;
   });
 
   buildExtraCalendarSections();
@@ -4356,19 +3595,19 @@ function render(){
 
 function handleSignatoryNameInput(el){
   if(!el) return;
-  const upper = el.textContent.toUpperCase();
-  if(el.textContent !== upper){
-    const sel = window.getSelection();
-    let offset = 0;
-    if(sel && sel.rangeCount > 0){
-      const range = sel.getRangeAt(0);
-      if(el.contains(range.startContainer)) offset = range.startOffset;
+  const upper=el.textContent.toUpperCase();
+  if(el.textContent!==upper){
+    const sel=window.getSelection();
+    let offset=0;
+    if(sel&&sel.rangeCount>0){
+      const range=sel.getRangeAt(0);
+      if(el.contains(range.startContainer)) offset=range.startOffset;
     }
-    el.textContent = upper;
-    if(sel && el.firstChild){
-      const pos = Math.min(offset, el.firstChild.length || 0);
-      const newRange = document.createRange();
-      newRange.setStart(el.firstChild, pos);
+    el.textContent=upper;
+    if(sel&&el.firstChild){
+      const pos=Math.min(offset,el.firstChild.length||0);
+      const newRange=document.createRange();
+      newRange.setStart(el.firstChild,pos);
       newRange.collapse(true);
       sel.removeAllRanges();
       sel.addRange(newRange);
@@ -4379,246 +3618,243 @@ function handleSignatoryNameInput(el){
 }
 
 function saveSignatures(){
-  const sig = document.querySelectorAll('#signatures .signature');
-  localStorage.setItem('workplan-signatures', JSON.stringify(Array.from(sig, s => Array.from(s.children, c => c.textContent))));
+  const sig=document.querySelectorAll('#signatures .signature');
+  localStorage.setItem('workplan-signatures',JSON.stringify(Array.from(sig,s=>Array.from(s.children,c=>c.textContent))));
 }
 
 function serializeCalendarCells(calSelector){
-  const saved = {};
-  document.querySelectorAll(calSelector).forEach(c => {
-    const ta = c.querySelector('textarea');
-    const belowBox = c.querySelector('.include-below-cb');
-    const shiftBelowBox = c.querySelector('.shift-include-below-cb');
-    saved[c.dataset.day] = {
-      number: c.querySelector('.daynum').textContent,
-      text: ta.value,
-      selectedTasks: Array.from(c.querySelectorAll('.task-checkbox-items input[type="checkbox"]:checked'), x => x.value),
-      shift: c.querySelector('.shift-select')?.value || '',
-      caseMode: c.dataset.caseMode || 'upper',
-      includeBelow: belowBox ? belowBox.checked : undefined,
-      shiftIncludeBelow: shiftBelowBox ? shiftBelowBox.checked : undefined
+  const saved={};
+  document.querySelectorAll(calSelector).forEach(c=>{
+    const ta=c.querySelector('textarea');
+    const belowBox=c.querySelector('.include-below-cb');
+    const shiftBelowBox=c.querySelector('.shift-include-below-cb');
+    saved[c.dataset.day]={
+      number:c.querySelector('.daynum').textContent,
+      text:ta.value,
+      selectedTasks:Array.from(c.querySelectorAll('.task-checkbox-items input[type="checkbox"]:checked'),x=>x.value),
+      shift:c.querySelector('.shift-select')?.value||'',
+      caseMode:c.dataset.caseMode||'upper',
+      includeBelow:belowBox?belowBox.checked:undefined,
+      shiftIncludeBelow:shiftBelowBox?shiftBelowBox.checked:undefined
     };
   });
   return saved;
 }
 
 function saveLocal(){
-  localStorage.setItem(key(1), JSON.stringify(serializeCalendarCells('#calendar .day[data-day]')));
-  for(let idx = 2; idx <= totalCalendarPages; idx++){
-    if(document.querySelector('#calendar' + idx + ' .day[data-day]')){
-      localStorage.setItem(key(idx), JSON.stringify(serializeCalendarCells('#calendar' + idx + ' .day[data-day]')));
+  localStorage.setItem(key(1),JSON.stringify(serializeCalendarCells('#calendar .day[data-day]')));
+  for(let idx=2;idx<=totalCalendarPages;idx++){
+    if(document.querySelector('#calendar'+idx+' .day[data-day]')){
+      localStorage.setItem(key(idx),JSON.stringify(serializeCalendarCells('#calendar'+idx+' .day[data-day]')));
     }
   }
   updateDashboardStats();
 }
 
 function showResetToast(msg){
-  const toast = document.getElementById('taskLimitToast');
+  const toast=document.getElementById('taskLimitToast');
   if(!toast) return;
-  toast.textContent = msg;
+  toast.textContent=msg;
   toast.classList.add('show');
   clearTimeout(window.__resetToastTimer);
-  window.__resetToastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  window.__resetToastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
 }
 
-function openConfirmDialog({ title, desc, onConfirm }){
-  const overlay = document.getElementById('resetConfirmOverlay');
-  const titleEl = document.getElementById('resetConfirmTitle');
-  const descEl = document.getElementById('resetConfirmDesc');
-  const cancelBtn = document.getElementById('resetCancelBtn');
-  const confirmBtn = document.getElementById('resetConfirmBtn');
-  if(!overlay || !cancelBtn || !confirmBtn){
+function openConfirmDialog({title,desc,onConfirm}){
+  const overlay=document.getElementById('resetConfirmOverlay');
+  const titleEl=document.getElementById('resetConfirmTitle');
+  const descEl=document.getElementById('resetConfirmDesc');
+  const cancelBtn=document.getElementById('resetCancelBtn');
+  const confirmBtn=document.getElementById('resetConfirmBtn');
+  if(!overlay||!cancelBtn||!confirmBtn){
     onConfirm();
     return;
   }
-  if(titleEl) titleEl.textContent = title;
-  if(descEl) descEl.textContent = desc;
+  if(titleEl) titleEl.textContent=title;
+  if(descEl) descEl.textContent=desc;
   overlay.classList.add('open');
-  const cleanup = () => {
+  const cleanup=()=>{
     overlay.classList.remove('open');
-    cancelBtn.onclick = null;
-    confirmBtn.onclick = null;
-    overlay.onclick = null;
+    cancelBtn.onclick=null;
+    confirmBtn.onclick=null;
+    overlay.onclick=null;
   };
-  cancelBtn.onclick = cleanup;
-  overlay.onclick = (e) => { if(e.target === overlay) cleanup(); };
-  confirmBtn.onclick = () => {
+  cancelBtn.onclick=cleanup;
+  overlay.onclick=(e)=>{if(e.target===overlay) cleanup();};
+  confirmBtn.onclick=()=>{
     cleanup();
     onConfirm();
   };
 }
 
 function clearAllPages(){
-  const count = totalCalendarPages;
+  const count=totalCalendarPages;
   openConfirmDialog({
-    title: count > 1 ? 'Reset all ' + count + ' workplans?' : 'Reset schedule?',
-    desc: count > 1
-      ? 'This will clear all saved shifts and tasks across all ' + count + ' active workplan pages.'
-      : 'This will clear all saved shifts and tasks for the selected month.',
-    onConfirm: () => {
+    title:count>1?'Reset all '+count+' workplans?':'Reset schedule?',
+    desc:count>1
+      ?'This will clear all saved shifts and tasks across all '+count+' active workplan pages.'
+      :'This will clear all saved shifts and tasks for the selected month.',
+    onConfirm:()=>{
       localStorage.removeItem(key(1));
-      for(let idx = 2; idx <= totalCalendarPages; idx++){
+      for(let idx=2;idx<=totalCalendarPages;idx++){
         localStorage.removeItem(key(idx));
       }
       render();
-      showResetToast(count > 1 ? 'All ' + count + ' workplans reset.' : 'Month schedule reset.');
+      showResetToast(count>1?'All '+count+' workplans reset.':'Month schedule reset.');
     }
   });
 }
 
 function clearCalendarSlot(idx){
   openConfirmDialog({
-    title: 'Reset Workplan #' + idx + '?',
-    desc: 'This will clear all saved shifts and tasks for Workplan #' + idx + '.',
-    onConfirm: () => {
+    title:'Reset Workplan #'+idx+'?',
+    desc:'This will clear all saved shifts and tasks for Workplan #'+idx+'.',
+    onConfirm:()=>{
       localStorage.removeItem(key(idx));
-      if(idx === 1){
+      if(idx===1){
         renderCalendarInto({
-          monthId: 'month',
-          yearId: 'year',
-          titleId: 'title',
-          calId: 'calendar',
-          slot: 1
+          monthId:'month',
+          yearId:'year',
+          titleId:'title',
+          calId:'calendar',
+          slot:1
         });
-        const savedAlign = localStorage.getItem('workplan-text-align') || 'left';
-        document.querySelectorAll('#calendar .day textarea').forEach(t => {
-          if(t.value.trim().toUpperCase() !== 'OFF') t.style.textAlign = savedAlign;
+        const savedAlign=localStorage.getItem('workplan-text-align')||'left';
+        document.querySelectorAll('#calendar .day textarea').forEach(t=>{
+          if(t.value.trim().toUpperCase()!=='OFF') t.style.textAlign=savedAlign;
         });
         updateDashboardStats();
-      } else {
+      }else{
         renderExtraCalendar(idx);
       }
-      showResetToast('Workplan #' + idx + ' reset.');
+      showResetToast('Workplan #'+idx+' reset.');
     }
   });
 }
 
 function syncTextAlignTap(val){
-  document.querySelectorAll('#textAlignTap button').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.align === val);
+  document.querySelectorAll('#textAlignTap button').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.align===val);
   });
 }
 
 function setTextAlignTap(val){
-  const hidden = document.getElementById('textAlign');
-  if(hidden) hidden.value = val;
+  const hidden=document.getElementById('textAlign');
+  if(hidden) hidden.value=val;
   syncTextAlignTap(val);
   applyAlign();
 }
 
 function applyAlign(){
-  const a = document.getElementById('textAlign').value;
-  document.documentElement.style.setProperty('--workplan-align', a);
-  document.querySelectorAll('.day textarea').forEach(t => {
-    if(t.value.trim().toUpperCase() !== 'OFF') t.style.textAlign = a;
+  const a=document.getElementById('textAlign').value;
+  document.documentElement.style.setProperty('--workplan-align',a);
+  document.querySelectorAll('.day textarea').forEach(t=>{
+    if(t.value.trim().toUpperCase()!=='OFF') t.style.textAlign=a;
   });
-  localStorage.setItem('workplan-text-align', a);
+  localStorage.setItem('workplan-text-align',a);
   if(document.getElementById('a4PreviewModal')?.classList.contains('open')){
     buildA4PreviewSheet();
     updatePreviewScale();
   }
 }
 
-function buildSheetMarkup(titleId = 'title', calId = 'calendar', sigId = 'signatures'){
-  const titleHTML = document.getElementById(titleId)?.innerHTML || '';
-  const align = document.getElementById('textAlign').value || 'left';
-  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function buildSheetMarkup(titleId='title',calId='calendar',sigId='signatures'){
+  const titleHTML=document.getElementById(titleId)?.innerHTML||'';
+  const align=document.getElementById('textAlign').value||'left';
 
-  const cells = Array.from(document.querySelectorAll('#'+calId+' .day'));
-  const totalWeeks = Math.max(1, Math.ceil(cells.length / 7));
+  const cells=Array.from(document.querySelectorAll('#'+calId+' .day'));
+  const totalWeeks=Math.max(1,Math.ceil(cells.length/7));
 
-  let gridHTML = days.map(d => '<div class="pv-dow">'+d+'</div>').join('');
+  let gridHTML=dowNames.map(d=>'<div class="pv-dow">'+d+'</div>').join('');
 
-  cells.forEach((cell) => {
+  cells.forEach(cell=>{
     if(cell.classList.contains('filler')){
-      gridHTML += '<div class="pv-cell"></div>';
+      gridHTML+='<div class="pv-cell"></div>';
       return;
     }
-    const num = cell.querySelector('.daynum')?.textContent || '';
-    const rawShiftVal = cell.querySelector('.shift-select')?.value || '';
-    const isDayoffShift = rawShiftVal.toUpperCase() === 'DAYOFF';
-    const shiftVal = isDayoffShift ? '' : rawShiftVal;
-    const ta = cell.querySelector('textarea');
-    let rawText = (ta && !ta.classList.contains('task-note-hidden')) ? ta.value.replace(/\n\n+/g, '\n').trim() : '';
-    if(isDayoffShift && !rawText) rawText = 'OFF';
-    const isOff = isDayoffShift || rawText.toUpperCase() === 'OFF';
-    const totalChars = rawText.length;
-    const lineCount = rawText ? rawText.split('\n').reduce((n, line) => n + Math.max(1, Math.ceil(line.length / 26)), 0) : 0;
-    let fontPx = computeTaskFontPx(rawText);
-    if(!isOff && rawText){
-      if(totalChars > 360 || lineCount > 14) fontPx = Math.max(7.2, fontPx - 0.6);
-      else if(totalChars > 220 || lineCount > 10) fontPx = Math.max(7.8, fontPx - 0.4);
-      else if(totalChars <= 120 && lineCount <= 4) fontPx = Math.min(11.8, fontPx + 0.5);
-    }
+    const num=cell.querySelector('.daynum')?.textContent||'';
+    const rawShiftVal=cell.querySelector('.shift-select')?.value||'';
+    const isDayoffShift=rawShiftVal.toUpperCase()==='DAYOFF';
+    const shiftVal=isDayoffShift?'':rawShiftVal;
+    const ta=cell.querySelector('textarea');
+    let rawText=(ta&&!ta.classList.contains('task-note-hidden'))?ta.value.replace(/\n\n+/g,'\n').trim():'';
+    if(isDayoffShift&&!rawText) rawText='OFF';
+    const isOff=isDayoffShift||rawText.toUpperCase()==='OFF';
+    const totalChars=rawText.length;
+    const lineCount=rawText?rawText.split('\n').reduce((n,line)=>n+Math.max(1,Math.ceil(line.length/26)),0):0;
+    let fontPx=computeTaskFontPx(rawText);
+    if(!isOff&&rawText){
+      if(totalChars>360||lineCount>14) fontPx=Math.max(7.2,fontPx-0.6);
+      else if(totalChars>220||lineCount>10) fontPx=Math.max(7.8,fontPx-0.4);
+      else if(totalChars<=120&&lineCount<=4) fontPx=Math.min(11.8,fontPx+0.5);
 
-    if(!isOff && rawText){
-      const activeRows = Math.max(1, totalWeeks);
-      const taskCount = rawText.split('\n').filter(l => l.trim()).length;
-      if(taskCount <= 7 && activeRows <= 5){
-        fontPx = Math.max(fontPx, lineCount <= 10 ? 10.0 : 8.8);
-      } else if(taskCount <= 7){
-        fontPx = Math.max(fontPx, 8.5);
+      const activeRows=Math.max(1,totalWeeks);
+      const taskCount=rawText.split('\n').filter(l=>l.trim()).length;
+      if(taskCount<=7&&activeRows<=5){
+        fontPx=Math.max(fontPx,lineCount<=10?10.0:8.8);
+      }else if(taskCount<=7){
+        fontPx=Math.max(fontPx,8.5);
       }
     }
 
-    const effectiveAlign = isOff ? 'center' : align;
-    const lineHeight = isOff ? '1.1' : (lineCount >= 9 ? '1.08' : '1.14');
-    const sidePad = isOff ? '0px' : (effectiveAlign === 'center' ? '2px' : '5px');
+    const effectiveAlign=isOff?'center':align;
+    const lineHeight=isOff?'1.1':(lineCount>=9?'1.08':'1.14');
+    const sidePad=isOff?'0px':(effectiveAlign==='center'?'2px':'5px');
 
-    const safeNum = num.replace(/</g,'&lt;');
-    const safeShift = shiftVal.replace(/</g,'&lt;');
-    const safeBody = rawText.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const safeNum=escapeHTML(num);
+    const safeShift=escapeHTML(shiftVal);
+    const safeBody=escapeHTML(rawText);
 
-    gridHTML += '<div class="pv-cell">' +
-      '<div class="pv-head">' +
-        '<span class="pv-num">'+safeNum+'</span>' +
-        (safeShift ? '<span class="pv-shift">'+safeShift+'</span>' : '') +
-      '</div>' +
-      (safeBody ? '<div class="pv-body'+(isOff?' is-off':'')+'" data-base-font="'+fontPx+'" data-base-lh="'+lineHeight+'" style="font-size:'+fontPx+'px;line-height:'+lineHeight+';text-align:'+effectiveAlign+';padding-left:'+sidePad+';padding-right:'+sidePad+';"><div class="pv-body-inner" style="text-align:'+effectiveAlign+';">'+safeBody+'</div></div>' : '') +
+    gridHTML+='<div class="pv-cell">'+
+      '<div class="pv-head">'+
+        '<span class="pv-num">'+safeNum+'</span>'+
+        (safeShift?'<span class="pv-shift">'+safeShift+'</span>':'')+
+      '</div>'+
+      (safeBody?'<div class="pv-body'+(isOff?' is-off':'')+'" data-base-font="'+fontPx+'" data-base-lh="'+lineHeight+'" style="font-size:'+fontPx+'px;line-height:'+lineHeight+';text-align:'+effectiveAlign+';padding-left:'+sidePad+';padding-right:'+sidePad+';"><div class="pv-body-inner" style="text-align:'+effectiveAlign+';">'+safeBody+'</div></div>':'')+
     '</div>';
   });
 
-  const sigEls = document.querySelectorAll('#' + sigId + ' .signature');
-  let sigHTML = '';
-  sigEls.forEach(s => {
-    const parts = s.querySelectorAll('[contenteditable]');
-    const lbl = (parts[0]?.textContent || '').replace(/</g,'&lt;');
-    const nm = (parts[1]?.textContent || '').replace(/</g,'&lt;');
-    const rl = (parts[2]?.textContent || '').replace(/</g,'&lt;');
-    sigHTML += '<div class="pv-sig"><div>'+lbl+'</div><div class="pv-sig-name">'+nm+'</div><div>'+rl+'</div></div>';
+  const sigEls=document.querySelectorAll('#'+sigId+' .signature');
+  let sigHTML='';
+  sigEls.forEach(s=>{
+    const parts=s.querySelectorAll('[contenteditable]');
+    const lbl=escapeHTML(parts[0]?.textContent||'');
+    const nm=escapeHTML(parts[1]?.textContent||'');
+    const rl=escapeHTML(parts[2]?.textContent||'');
+    sigHTML+='<div class="pv-sig"><div>'+lbl+'</div><div class="pv-sig-name">'+nm+'</div><div>'+rl+'</div></div>';
   });
 
-  return '<div class="pv-title">'+titleHTML+'</div>' +
-    '<div class="pv-grid" style="grid-template-rows:7mm repeat('+totalWeeks+',minmax(0,1fr))">'+gridHTML+'</div>' +
+  return '<div class="pv-title">'+titleHTML+'</div>'+
+    '<div class="pv-grid" style="grid-template-rows:7mm repeat('+totalWeeks+',minmax(0,1fr))">'+gridHTML+'</div>'+
     '<div class="pv-sigs">'+sigHTML+'</div>';
 }
 
 function getActiveCalendarSheetsData(){
-  const list = [{ titleId: 'title', calId: 'calendar', sigId: 'signatures' }];
-  for(let idx = 2; idx <= totalCalendarPages; idx++){
-    list.push({ titleId: 'title' + idx, calId: 'calendar' + idx, sigId: 'signatures' + idx });
+  const list=[{titleId:'title',calId:'calendar',sigId:'signatures'}];
+  for(let idx=2;idx<=totalCalendarPages;idx++){
+    list.push({titleId:'title'+idx,calId:'calendar'+idx,sigId:'signatures'+idx});
   }
   return list;
 }
 
 function buildAllPrintSheetsMarkup(){
-  return getActiveCalendarSheetsData().map((s, i) => {
-    const sheetMarkup = '<div class="a4-sheet">' + buildSheetMarkup(s.titleId, s.calId, s.sigId) + '</div>';
-    return i === 0 ? sheetMarkup : '<div class="print-page-break">' + sheetMarkup + '</div>';
+  return getActiveCalendarSheetsData().map((s,i)=>{
+    const sheetMarkup='<div class="a4-sheet">'+buildSheetMarkup(s.titleId,s.calId,s.sigId)+'</div>';
+    return i===0?sheetMarkup:'<div class="print-page-break">'+sheetMarkup+'</div>';
   }).join('');
 }
 
 function collectSheetStyleCSS(){
-  let css = '';
+  let css='';
   for(const sheet of document.styleSheets){
-    try {
+    try{
       for(const rule of sheet.cssRules){
-        if(rule.type === CSSRule.MEDIA_RULE && rule.media && rule.media.mediaText.includes('print')) continue;
-        css += rule.cssText + '\n';
+        if(rule.type===CSSRule.MEDIA_RULE&&rule.media&&rule.media.mediaText.includes('print')) continue;
+        css+=rule.cssText+'\n';
       }
-    } catch {}
+    }catch{}
   }
-  css += `
+  css+=`
     *, *::before, *::after { box-sizing: border-box !important; }
     .a4-sheet {
       width: 297mm !important;
@@ -4660,226 +3896,226 @@ function collectSheetStyleCSS(){
   return css;
 }
 
-function rasterizeSheetToCanvas(sheetEl, styleCSS, renderW, renderH){
-  return new Promise((resolve) => {
-    const clone = sheetEl.cloneNode(true);
-    clone.style.position = 'static';
-    clone.style.left = 'auto';
-    clone.style.top = 'auto';
-    clone.style.transform = 'none';
-    clone.style.margin = '0';
-    clone.style.boxShadow = 'none';
-    clone.style.width = '297mm';
-    clone.style.height = '210mm';
-    clone.style.boxSizing = 'border-box';
-    clone.style.overflow = 'hidden';
+function rasterizeSheetToCanvas(sheetEl,styleCSS,renderW,renderH){
+  return new Promise(resolve=>{
+    const clone=sheetEl.cloneNode(true);
+    clone.style.position='static';
+    clone.style.left='auto';
+    clone.style.top='auto';
+    clone.style.transform='none';
+    clone.style.margin='0';
+    clone.style.boxShadow='none';
+    clone.style.width='297mm';
+    clone.style.height='210mm';
+    clone.style.boxSizing='border-box';
+    clone.style.overflow='hidden';
 
-    const scaleRatio = (renderW / 1122.5197).toFixed(6);
-    const xhtml =
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${renderW}" height="${renderH}" viewBox="0 0 ${renderW} ${renderH}">` +
-      `<foreignObject x="0" y="0" width="297mm" height="210mm" transform="scale(${scaleRatio})">` +
-      `<div xmlns="http://www.w3.org/1999/xhtml" style="width:297mm;height:210mm;background:#ffffff;overflow:hidden;box-sizing:border-box;">` +
-      `<style>${styleCSS}</style>` +
-      clone.outerHTML +
+    const scaleRatio=(renderW/1122.5197).toFixed(6);
+    const xhtml=
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${renderW}" height="${renderH}" viewBox="0 0 ${renderW} ${renderH}">`+
+      `<foreignObject x="0" y="0" width="297mm" height="210mm" transform="scale(${scaleRatio})">`+
+      `<div xmlns="http://www.w3.org/1999/xhtml" style="width:297mm;height:210mm;background:#ffffff;overflow:hidden;box-sizing:border-box;">`+
+      `<style>${styleCSS}</style>`+
+      clone.outerHTML+
       `</div></foreignObject></svg>`;
 
-    const svgBlob = new Blob([xhtml], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(svgBlob);
-    const img = new Image();
-    img.decoding = 'async';
+    const svgBlob=new Blob([xhtml],{type:'image/svg+xml;charset=utf-8'});
+    const url=URL.createObjectURL(svgBlob);
+    const img=new Image();
+    img.decoding='async';
 
-    let settled = false;
-    const finish = (canvasOut) => {
+    let settled=false;
+    const finish=canvasOut=>{
       if(settled) return;
-      settled = true;
+      settled=true;
       URL.revokeObjectURL(url);
       resolve(canvasOut);
     };
 
-    const timer = setTimeout(() => finish(null), 3000);
+    const timer=setTimeout(()=>finish(null),3000);
 
-    img.onload = () => {
+    img.onload=()=>{
       clearTimeout(timer);
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = renderW;
-        canvas.height = renderH;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, renderW, renderH);
-        ctx.drawImage(img, 0, 0, renderW, renderH);
+      try{
+        const canvas=document.createElement('canvas');
+        canvas.width=renderW;
+        canvas.height=renderH;
+        const ctx=canvas.getContext('2d');
+        ctx.fillStyle='#ffffff';
+        ctx.fillRect(0,0,renderW,renderH);
+        ctx.drawImage(img,0,0,renderW,renderH);
 
-        const sample = ctx.getImageData(Math.floor(renderW * 0.5), Math.floor(renderH * 0.25), 1, 1).data;
-        if(sample[0] === 255 && sample[1] === 255 && sample[2] === 255){
-          const edgeSample = ctx.getImageData(Math.floor(renderW * 0.14), Math.floor(renderH * 0.14), 1, 1).data;
-          if(edgeSample[0] === 255 && edgeSample[1] === 255 && edgeSample[2] === 255){
+        const sample=ctx.getImageData(Math.floor(renderW*0.5),Math.floor(renderH*0.25),1,1).data;
+        if(sample[0]===255&&sample[1]===255&&sample[2]===255){
+          const edgeSample=ctx.getImageData(Math.floor(renderW*0.14),Math.floor(renderH*0.14),1,1).data;
+          if(edgeSample[0]===255&&edgeSample[1]===255&&edgeSample[2]===255){
             return finish(null);
           }
         }
         finish(canvas);
-      } catch {
+      }catch{
         finish(null);
       }
     };
 
-    img.onerror = () => {
+    img.onerror=()=>{
       clearTimeout(timer);
       finish(null);
     };
 
-    img.src = url;
+    img.src=url;
   });
 }
 
-function drawFallbackSheetOntoCanvas(sheetEl, renderW, renderH){
-  const canvas = document.createElement('canvas');
-  canvas.width = renderW;
-  canvas.height = renderH;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, renderW, renderH);
+function drawFallbackSheetOntoCanvas(sheetEl,renderW,renderH){
+  const canvas=document.createElement('canvas');
+  canvas.width=renderW;
+  canvas.height=renderH;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#ffffff';
+  ctx.fillRect(0,0,renderW,renderH);
 
-  const sheetRect = sheetEl.getBoundingClientRect();
-  const sx = renderW / Math.max(1, sheetRect.width);
-  const sy = renderH / Math.max(1, sheetRect.height);
+  const sheetRect=sheetEl.getBoundingClientRect();
+  const sx=renderW/Math.max(1,sheetRect.width);
+  const sy=renderH/Math.max(1,sheetRect.height);
 
-  const titleEl = sheetEl.querySelector('.pv-title');
+  const titleEl=sheetEl.querySelector('.pv-title');
   if(titleEl){
-    const tRect = titleEl.getBoundingClientRect();
-    const fSize = Math.max(14, (parseFloat(getComputedStyle(titleEl).fontSize) || 13.3) * sy * 1.15);
-    ctx.fillStyle = '#111111';
-    ctx.font = `700 ${fSize.toFixed(1)}px Inter, Arial, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    const tRect=titleEl.getBoundingClientRect();
+    const fSize=Math.max(14,(parseFloat(getComputedStyle(titleEl).fontSize)||13.3)*sy*1.15);
+    ctx.fillStyle='#111111';
+    ctx.font=`700 ${fSize.toFixed(1)}px Inter, Arial, sans-serif`;
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
     ctx.fillText(
-      (titleEl.textContent || '').replace(/\s+/g, ' ').trim(),
-      (tRect.left - sheetRect.left + tRect.width / 2) * sx,
-      (tRect.top - sheetRect.top + tRect.height / 2) * sy
+      (titleEl.textContent||'').replace(/\s+/g,' ').trim(),
+      (tRect.left-sheetRect.left+tRect.width/2)*sx,
+      (tRect.top-sheetRect.top+tRect.height/2)*sy
     );
   }
 
-  const gridEl = sheetEl.querySelector('.pv-grid');
+  const gridEl=sheetEl.querySelector('.pv-grid');
   if(gridEl){
-    const gRect = gridEl.getBoundingClientRect();
-    const gx = (gRect.left - sheetRect.left) * sx;
-    const gy = (gRect.top - sheetRect.top) * sy;
-    const gw = gRect.width * sx;
-    const gh = gRect.height * sy;
+    const gRect=gridEl.getBoundingClientRect();
+    const gx=(gRect.left-sheetRect.left)*sx;
+    const gy=(gRect.top-sheetRect.top)*sy;
+    const gw=gRect.width*sx;
+    const gh=gRect.height*sy;
 
-    ctx.strokeStyle = '#444444';
-    ctx.lineWidth = Math.max(1, 0.75 * sx);
-    ctx.strokeRect(gx, gy, gw, gh);
+    ctx.strokeStyle='#444444';
+    ctx.lineWidth=Math.max(1,0.75*sx);
+    ctx.strokeRect(gx,gy,gw,gh);
 
-    gridEl.querySelectorAll('.pv-dow').forEach((dowEl) => {
-      const dRect = dowEl.getBoundingClientRect();
-      const dx = (dRect.left - sheetRect.left) * sx;
-      const dy = (dRect.top - sheetRect.top) * sy;
-      const dw = dRect.width * sx;
-      const dh = dRect.height * sy;
-      ctx.strokeRect(dx, dy, dw, dh);
+    gridEl.querySelectorAll('.pv-dow').forEach(dowEl=>{
+      const dRect=dowEl.getBoundingClientRect();
+      const dx=(dRect.left-sheetRect.left)*sx;
+      const dy=(dRect.top-sheetRect.top)*sy;
+      const dw=dRect.width*sx;
+      const dh=dRect.height*sy;
+      ctx.strokeRect(dx,dy,dw,dh);
 
-      const fSize = Math.max(10, (parseFloat(getComputedStyle(dowEl).fontSize) || 10.6) * sy * 1.1);
-      ctx.fillStyle = '#111111';
-      ctx.font = `600 ${fSize.toFixed(1)}px Inter, Arial, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText((dowEl.textContent || '').trim(), dx + dw / 2, dy + dh / 2);
+      const fSize=Math.max(10,(parseFloat(getComputedStyle(dowEl).fontSize)||10.6)*sy*1.1);
+      ctx.fillStyle='#111111';
+      ctx.font=`600 ${fSize.toFixed(1)}px Inter, Arial, sans-serif`;
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.fillText((dowEl.textContent||'').trim(),dx+dw/2,dy+dh/2);
     });
 
-    gridEl.querySelectorAll('.pv-cell').forEach((cellEl) => {
-      const cRect = cellEl.getBoundingClientRect();
-      const cx = (cRect.left - sheetRect.left) * sx;
-      const cy = (cRect.top - sheetRect.top) * sy;
-      const cw = cRect.width * sx;
-      const ch = cRect.height * sy;
+    gridEl.querySelectorAll('.pv-cell').forEach(cellEl=>{
+      const cRect=cellEl.getBoundingClientRect();
+      const cx=(cRect.left-sheetRect.left)*sx;
+      const cy=(cRect.top-sheetRect.top)*sy;
+      const cw=cRect.width*sx;
+      const ch=cRect.height*sy;
 
-      ctx.strokeStyle = '#444444';
-      ctx.lineWidth = Math.max(1, 0.75 * sx);
-      ctx.strokeRect(cx, cy, cw, ch);
+      ctx.strokeStyle='#444444';
+      ctx.lineWidth=Math.max(1,0.75*sx);
+      ctx.strokeRect(cx,cy,cw,ch);
 
-      const numEl = cellEl.querySelector('.pv-num');
-      const shiftEl = cellEl.querySelector('.pv-shift');
-      const bodyEl = cellEl.querySelector('.pv-body');
-      const innerEl = bodyEl ? (bodyEl.querySelector('.pv-body-inner') || bodyEl) : null;
+      const numEl=cellEl.querySelector('.pv-num');
+      const shiftEl=cellEl.querySelector('.pv-shift');
+      const bodyEl=cellEl.querySelector('.pv-body');
+      const innerEl=bodyEl?(bodyEl.querySelector('.pv-body-inner')||bodyEl):null;
 
-      if(numEl && numEl.textContent.trim()){
-        const nRect = numEl.getBoundingClientRect();
-        const nSize = Math.max(9.5, (parseFloat(getComputedStyle(numEl).fontSize) || 9.6) * sy * 1.1);
-        ctx.fillStyle = '#111111';
-        ctx.font = `600 ${nSize.toFixed(1)}px Inter, Arial, sans-serif`;
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'top';
-        ctx.fillText(numEl.textContent.trim(), (nRect.left - sheetRect.left) * sx, (nRect.top - sheetRect.top) * sy);
+      if(numEl&&numEl.textContent.trim()){
+        const nRect=numEl.getBoundingClientRect();
+        const nSize=Math.max(9.5,(parseFloat(getComputedStyle(numEl).fontSize)||9.6)*sy*1.1);
+        ctx.fillStyle='#111111';
+        ctx.font=`600 ${nSize.toFixed(1)}px Inter, Arial, sans-serif`;
+        ctx.textAlign='left';
+        ctx.textBaseline='top';
+        ctx.fillText(numEl.textContent.trim(),(nRect.left-sheetRect.left)*sx,(nRect.top-sheetRect.top)*sy);
       }
 
-      if(shiftEl && shiftEl.textContent.trim()){
-        const sRect = shiftEl.getBoundingClientRect();
-        const sSize = Math.max(8, (parseFloat(getComputedStyle(shiftEl).fontSize) || 6.9) * sy * 1.1);
-        ctx.fillStyle = '#2563eb';
-        ctx.font = `italic 600 ${sSize.toFixed(1)}px Inter, Arial, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
+      if(shiftEl&&shiftEl.textContent.trim()){
+        const sRect=shiftEl.getBoundingClientRect();
+        const sSize=Math.max(8,(parseFloat(getComputedStyle(shiftEl).fontSize)||6.9)*sy*1.1);
+        ctx.fillStyle='#2563eb';
+        ctx.font=`italic 600 ${sSize.toFixed(1)}px Inter, Arial, sans-serif`;
+        ctx.textAlign='center';
+        ctx.textBaseline='top';
         ctx.fillText(
           shiftEl.textContent.trim(),
-          (sRect.left - sheetRect.left + sRect.width / 2) * sx,
-          (sRect.top - sheetRect.top) * sy
+          (sRect.left-sheetRect.left+sRect.width/2)*sx,
+          (sRect.top-sheetRect.top)*sy
         );
       }
 
-      if(bodyEl && innerEl){
-        const rawText = (innerEl.textContent || '').trim();
+      if(bodyEl&&innerEl){
+        const rawText=(innerEl.textContent||'').trim();
         if(rawText){
-          const isOff = bodyEl.classList.contains('is-off');
-          const bSize = Math.max(8.5, (parseFloat(bodyEl.style.fontSize || getComputedStyle(bodyEl).fontSize) || 10) * sy * 1.12);
-          const lineH = Math.max(bSize * 1.08, (parseFloat(bodyEl.style.lineHeight || getComputedStyle(bodyEl).lineHeight) || bSize * 1.14) * sy);
-          const alignVal = isOff ? 'center' : ((bodyEl.style.textAlign || getComputedStyle(bodyEl).textAlign || 'left').toLowerCase());
+          const isOff=bodyEl.classList.contains('is-off');
+          const bSize=Math.max(8.5,(parseFloat(bodyEl.style.fontSize||getComputedStyle(bodyEl).fontSize)||10)*sy*1.12);
+          const lineH=Math.max(bSize*1.08,(parseFloat(bodyEl.style.lineHeight||getComputedStyle(bodyEl).lineHeight)||bSize*1.14)*sy);
+          const alignVal=isOff?'center':((bodyEl.style.textAlign||getComputedStyle(bodyEl).textAlign||'left').toLowerCase());
 
-          const bRect = bodyEl.getBoundingClientRect();
-          const boxX = (bRect.left - sheetRect.left) * sx + 4;
-          const boxY = (bRect.top - sheetRect.top) * sy + 2;
-          const boxW = Math.max(16, bRect.width * sx - 8);
-          const boxH = Math.max(12, bRect.height * sy - 4);
+          const bRect=bodyEl.getBoundingClientRect();
+          const boxX=(bRect.left-sheetRect.left)*sx+4;
+          const boxY=(bRect.top-sheetRect.top)*sy+2;
+          const boxW=Math.max(16,bRect.width*sx-8);
+          const boxH=Math.max(12,bRect.height*sy-4);
 
           ctx.save();
           ctx.beginPath();
-          ctx.rect(cx + 1, cy + 1, Math.max(1, cw - 2), Math.max(1, ch - 2));
+          ctx.rect(cx+1,cy+1,Math.max(1,cw-2),Math.max(1,ch-2));
           ctx.clip();
 
-          ctx.fillStyle = isOff ? '#ff0000' : '#111111';
-          ctx.font = `${isOff ? '700' : '400'} ${bSize.toFixed(1)}px Inter, Arial, sans-serif`;
-          ctx.textBaseline = 'top';
+          ctx.fillStyle=isOff?'#ff0000':'#111111';
+          ctx.font=`${isOff?'700':'400'} ${bSize.toFixed(1)}px Inter, Arial, sans-serif`;
+          ctx.textBaseline='top';
 
-          const wrappedLines = [];
-          rawText.split('\n').forEach(srcLine => {
-            const clean = srcLine.trim();
+          const wrappedLines=[];
+          rawText.split('\n').forEach(srcLine=>{
+            const clean=srcLine.trim();
             if(!clean) return;
-            let current = '';
+            let current='';
             for(const ch of clean){
-              const candidate = current + ch;
-              if(ctx.measureText(candidate).width > boxW && current.length > 0){
+              const candidate=current+ch;
+              if(ctx.measureText(candidate).width>boxW&&current.length>0){
                 wrappedLines.push(current);
-                current = ch;
-              } else {
-                current = candidate;
+                current=ch;
+              }else{
+                current=candidate;
               }
             }
             if(current) wrappedLines.push(current);
           });
 
-          const totalTextH = wrappedLines.length * lineH;
-          const startY = boxY + Math.max(0, (boxH - totalTextH) / 2);
+          const totalTextH=wrappedLines.length*lineH;
+          const startY=boxY+Math.max(0,(boxH-totalTextH)/2);
 
-          wrappedLines.forEach((ln, idxLine) => {
-            let drawX = boxX;
-            ctx.textAlign = 'left';
-            if(alignVal === 'center'){
-              drawX = boxX + boxW / 2;
-              ctx.textAlign = 'center';
-            } else if(alignVal === 'right'){
-              drawX = boxX + boxW;
-              ctx.textAlign = 'right';
+          wrappedLines.forEach((ln,idxLine)=>{
+            let drawX=boxX;
+            ctx.textAlign='left';
+            if(alignVal==='center'){
+              drawX=boxX+boxW/2;
+              ctx.textAlign='center';
+            }else if(alignVal==='right'){
+              drawX=boxX+boxW;
+              ctx.textAlign='right';
             }
-            ctx.fillText(ln, drawX, startY + idxLine * lineH);
+            ctx.fillText(ln,drawX,startY+idxLine*lineH);
           });
           ctx.restore();
         }
@@ -4887,28 +4123,28 @@ function drawFallbackSheetOntoCanvas(sheetEl, renderW, renderH){
     });
   }
 
-  sheetEl.querySelectorAll('.pv-sig').forEach((sigEl) => {
-    if(sigEl.children.length >= 3){
-      [0, 1, 2].forEach(idxC => {
-        const el = sigEl.children[idxC];
-        const r = el.getBoundingClientRect();
-        const txt = (el.textContent || '').trim();
+  sheetEl.querySelectorAll('.pv-sig').forEach(sigEl=>{
+    if(sigEl.children.length>=3){
+      [0,1,2].forEach(idxC=>{
+        const el=sigEl.children[idxC];
+        const r=el.getBoundingClientRect();
+        const txt=(el.textContent||'').trim();
         if(!txt) return;
-        const fSize = Math.max(10.5, (parseFloat(getComputedStyle(el).fontSize) || 10.9) * sy * 1.12);
-        const cx = (r.left - sheetRect.left + r.width / 2) * sx;
-        const cy = (r.top - sheetRect.top + r.height / 2) * sy;
-        ctx.fillStyle = '#111111';
-        ctx.font = `${idxC === 1 ? '700' : '400'} ${fSize.toFixed(1)}px Inter, Arial, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(txt, cx, cy);
-        if(idxC === 1){
-          const textW = ctx.measureText(txt).width;
-          ctx.strokeStyle = '#111111';
-          ctx.lineWidth = Math.max(1, 0.9 * sx);
+        const fSize=Math.max(10.5,(parseFloat(getComputedStyle(el).fontSize)||10.9)*sy*1.12);
+        const cx=(r.left-sheetRect.left+r.width/2)*sx;
+        const cy=(r.top-sheetRect.top+r.height/2)*sy;
+        ctx.fillStyle='#111111';
+        ctx.font=`${idxC===1?'700':'400'} ${fSize.toFixed(1)}px Inter, Arial, sans-serif`;
+        ctx.textAlign='center';
+        ctx.textBaseline='middle';
+        ctx.fillText(txt,cx,cy);
+        if(idxC===1){
+          const textW=ctx.measureText(txt).width;
+          ctx.strokeStyle='#111111';
+          ctx.lineWidth=Math.max(1,0.9*sx);
           ctx.beginPath();
-          ctx.moveTo(cx - textW / 2, cy + fSize * 0.62);
-          ctx.lineTo(cx + textW / 2, cy + fSize * 0.62);
+          ctx.moveTo(cx-textW/2,cy+fSize*0.62);
+          ctx.lineTo(cx+textW/2,cy+fSize*0.62);
           ctx.stroke();
         }
       });
@@ -4919,105 +4155,105 @@ function drawFallbackSheetOntoCanvas(sheetEl, renderW, renderH){
 }
 
 function canvasToJpegBytes(canvas){
-  return new Promise((resolve) => {
-    canvas.toBlob((blob) => {
+  return new Promise(resolve=>{
+    canvas.toBlob(blob=>{
       if(!blob) return resolve(null);
-      blob.arrayBuffer().then(buf => resolve(new Uint8Array(buf))).catch(() => resolve(null));
-    }, 'image/jpeg', 0.94);
+      blob.arrayBuffer().then(buf=>resolve(new Uint8Array(buf))).catch(()=>resolve(null));
+    },'image/jpeg',0.94);
   });
 }
 
 function concatUint8Arrays(chunks){
-  const totalLen = chunks.reduce((sum, c) => sum + c.length, 0);
-  const out = new Uint8Array(totalLen);
-  let offset = 0;
+  const totalLen=chunks.reduce((sum,c)=>sum+c.length,0);
+  const out=new Uint8Array(totalLen);
+  let offset=0;
   for(const c of chunks){
-    out.set(c, offset);
-    offset += c.length;
+    out.set(c,offset);
+    offset+=c.length;
   }
   return out;
 }
 
 async function generateWorkplanPdfBlob(){
-  const pageW = 841.89;
-  const pageH = 595.28;
-  const renderW = 1684;
-  const renderH = 1191;
+  const pageW=841.89;
+  const pageH=595.28;
+  const renderW=1684;
+  const renderH=1191;
 
-  const measureHost = document.createElement('div');
-  measureHost.style.cssText = 'position:fixed;left:-99999px;top:0;width:297mm;visibility:hidden;pointer-events:none;';
-  const sheetsData = getActiveCalendarSheetsData();
-  const sheetElements = sheetsData.map((s) => {
-    const el = document.createElement('div');
-    el.className = 'a4-sheet';
-    el.style.position = 'relative';
-    el.style.transform = 'none';
-    el.innerHTML = buildSheetMarkup(s.titleId, s.calId, s.sigId);
+  const measureHost=document.createElement('div');
+  measureHost.style.cssText='position:fixed;left:-99999px;top:0;width:297mm;visibility:hidden;pointer-events:none;';
+  const sheetsData=getActiveCalendarSheetsData();
+  const sheetElements=sheetsData.map(s=>{
+    const el=document.createElement('div');
+    el.className='a4-sheet';
+    el.style.position='relative';
+    el.style.transform='none';
+    el.innerHTML=buildSheetMarkup(s.titleId,s.calId,s.sigId);
     measureHost.append(el);
     return el;
   });
   document.body.append(measureHost);
-  sheetElements.forEach(el => fitPreviewSheetTextSizes(el));
+  sheetElements.forEach(el=>fitPreviewSheetTextSizes(el));
 
-  const styleCSS = collectSheetStyleCSS();
-  const renderedPages = [];
+  const styleCSS=collectSheetStyleCSS();
+  const renderedPages=[];
 
   for(const sheetEl of sheetElements){
-    let canvas = await rasterizeSheetToCanvas(sheetEl, styleCSS, renderW, renderH);
+    let canvas=await rasterizeSheetToCanvas(sheetEl,styleCSS,renderW,renderH);
     if(!canvas){
-      canvas = drawFallbackSheetOntoCanvas(sheetEl, renderW, renderH);
+      canvas=drawFallbackSheetOntoCanvas(sheetEl,renderW,renderH);
     }
-    const jpegBytes = await canvasToJpegBytes(canvas);
+    const jpegBytes=await canvasToJpegBytes(canvas);
     if(jpegBytes){
-      renderedPages.push({ jpegBytes, w: renderW, h: renderH });
+      renderedPages.push({jpegBytes,w:renderW,h:renderH});
     }
   }
 
   document.body.removeChild(measureHost);
 
-  const encoder = new TextEncoder();
-  const parts = [];
-  const offsets = [0];
-  let byteLen = 0;
+  const encoder=new TextEncoder();
+  const parts=[];
+  const offsets=[0];
+  let byteLen=0;
 
-  const pushChunk = (u8) => {
+  const pushChunk=u8=>{
     parts.push(u8);
-    byteLen += u8.length;
+    byteLen+=u8.length;
   };
-  const pushStr = (s) => pushChunk(encoder.encode(s));
+  const pushStr=s=>pushChunk(encoder.encode(s));
 
-  const objects = [];
-  const allocId = () => {
+  const objects=[];
+  const allocId=()=>{
     objects.push(null);
     return objects.length;
   };
 
-  const catalogId = allocId();
-  const pagesId = allocId();
-  const pageEntries = [];
+  const catalogId=allocId();
+  const pagesId=allocId();
+  const pageEntries=[];
 
   for(const rp of renderedPages){
-    const imgId = allocId();
-    const contentId = allocId();
-    const pageId = allocId();
-    pageEntries.push({ imgId, contentId, pageId, w: rp.w, h: rp.h, jpegBytes: rp.jpegBytes });
+    const imgId=allocId();
+    const contentId=allocId();
+    const pageId=allocId();
+    pageEntries.push({imgId,contentId,pageId,w:rp.w,h:rp.h,jpegBytes:rp.jpegBytes});
   }
 
   pushStr('%PDF-1.4\n');
 
-  const writeObj = (id, headerStr, binaryBody, footerStr = '') => {
-    offsets[id] = byteLen;
+  const writeObj=(id,headerStr,binaryBody,footerStr='')=>{
+    offsets[id]=byteLen;
     pushStr(`${id} 0 obj\n${headerStr}`);
     if(binaryBody) pushChunk(binaryBody);
     pushStr(`${footerStr}\nendobj\n`);
   };
 
-  writeObj(catalogId, `<< /Type /Catalog /Pages ${pagesId} 0 R >>`);
-  writeObj(pagesId, `<< /Type /Pages /Kids [${pageEntries.map(p => `${p.pageId} 0 R`).join(' ')}] /Count ${pageEntries.length} >>`);
+  writeObj(catalogId,`<< /Type /Catalog /Pages ${pagesId} 0 R >>`);
+  writeObj(pagesId,`<< /Type /Pages /Kids [${pageEntries.map(p=>`${p.pageId} 0 R`).join(' ')}] /Count ${pageEntries.length} >>`);
 
   for(const pe of pageEntries){
-    const streamCmd = `q ${pageW.toFixed(2)} 0 0 ${pageH.toFixed(2)} 0 0 cm /Im1 Do Q\n`;
-    const streamCmdBytes = encoder.encode(streamCmd);
+    const streamCmd=`q ${pageW.toFixed(2)} 0 0 ${pageH.toFixed(2)} 0 0 cm /Im1 Do Q\n`;
+    const streamCmdBytes=encoder.encode(streamCmd);
 
     writeObj(
       pe.imgId,
@@ -5035,111 +4271,108 @@ async function generateWorkplanPdfBlob(){
 
     writeObj(
       pe.pageId,
-      `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] ` +
+      `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] `+
       `/Resources << /XObject << /Im1 ${pe.imgId} 0 R >> >> /Contents ${pe.contentId} 0 R >>`
     );
   }
 
-  const xrefStart = byteLen;
-  let xrefStr = `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-  for(let i = 1; i <= objects.length; i++){
-    xrefStr += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+  const xrefStart=byteLen;
+  let xrefStr=`xref\n0 ${objects.length+1}\n0000000000 65535 f \n`;
+  for(let i=1;i<=objects.length;i++){
+    xrefStr+=`${String(offsets[i]).padStart(10,'0')} 00000 n \n`;
   }
-  pushStr(xrefStr + `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+  pushStr(xrefStr+`trailer\n<< /Size ${objects.length+1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
 
-  return new Blob([concatUint8Arrays(parts)], { type: 'application/pdf' });
+  return new Blob([concatUint8Arrays(parts)],{type:'application/pdf'});
 }
 
-function downloadPdfFallback(blob, fileName){
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = fileName;
+function downloadPdfFallback(blob,fileName){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=fileName;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
 }
 
 async function sendFromPreview(){
-  const primaryTitle = (document.getElementById('title')?.textContent || 'Workplan_Schedule').trim();
-  const baseName = primaryTitle.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'Workplan_Schedule';
-  const fileName = baseName + '.pdf';
+  const primaryTitle=(document.getElementById('title')?.textContent||'Workplan_Schedule').trim();
+  const baseName=primaryTitle.replace(/[^a-z0-9]+/gi,'_').replace(/^_|_$/g,'')||'Workplan_Schedule';
+  const fileName=baseName+'.pdf';
 
-  const pdfBlob = await generateWorkplanPdfBlob();
-  const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+  const pdfBlob=await generateWorkplanPdfBlob();
+  const pdfFile=new File([pdfBlob],fileName,{type:'application/pdf'});
 
-  try {
-    if(navigator.canShare && navigator.canShare({ files: [pdfFile] }) && navigator.share){
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[pdfFile]})&&navigator.share){
       await navigator.share({
-        title: primaryTitle,
-        files: [pdfFile]
+        title:primaryTitle,
+        files:[pdfFile]
       });
-      showResetToast('PDF ready to send (' + fileName + ').');
+      showResetToast('PDF ready to send ('+fileName+').');
       return;
     }
-  } catch (err) {
-    if(err && err.name === 'AbortError') return;
+  }catch(err){
+    if(err&&err.name==='AbortError') return;
   }
 
-  downloadPdfFallback(pdfBlob, fileName);
-  showResetToast('PDF downloaded (' + fileName + ') — ready to attach & send.');
+  downloadPdfFallback(pdfBlob,fileName);
+  showResetToast('PDF downloaded ('+fileName+') — ready to attach & send.');
 }
-
-let currentPreviewZoom = 'fit';
-let currentPreviewViewport = 'desktop';
 
 function fitPreviewSheetTextSizes(root){
   if(!root) return;
-  root.querySelectorAll('.pv-body').forEach(body => {
-    const cell = body.closest('.pv-cell');
-    if(!cell || cell.classList.contains('pv-empty-row-cell')) return;
-    const inner = body.querySelector('.pv-body-inner') || body;
-    const head = cell.querySelector('.pv-head');
-    const cellStyles = getComputedStyle(cell);
-    const padTop = parseFloat(cellStyles.paddingTop) || 0;
-    const padBot = parseFloat(cellStyles.paddingBottom) || 0;
-    const padLeft = parseFloat(cellStyles.paddingLeft) || 0;
-    const padRight = parseFloat(cellStyles.paddingRight) || 0;
-    const headH = head ? head.getBoundingClientRect().height : 0;
-    const availableH = Math.max(10, cell.clientHeight - padTop - padBot - headH - 2);
-    const availableW = Math.max(18, cell.clientWidth - padLeft - padRight - 2);
+  root.querySelectorAll('.pv-body').forEach(body=>{
+    const cell=body.closest('.pv-cell');
+    if(!cell||cell.classList.contains('pv-empty-row-cell')) return;
+    const inner=body.querySelector('.pv-body-inner')||body;
+    const head=cell.querySelector('.pv-head');
+    const cellStyles=getComputedStyle(cell);
+    const padTop=parseFloat(cellStyles.paddingTop)||0;
+    const padBot=parseFloat(cellStyles.paddingBottom)||0;
+    const padLeft=parseFloat(cellStyles.paddingLeft)||0;
+    const padRight=parseFloat(cellStyles.paddingRight)||0;
+    const headH=head?head.getBoundingClientRect().height:0;
+    const availableH=Math.max(10,cell.clientHeight-padTop-padBot-headH-2);
+    const availableW=Math.max(18,cell.clientWidth-padLeft-padRight-2);
 
-    const basePx = parseFloat(body.dataset.baseFont || body.style.fontSize) || 10.5;
-    const baseLh = body.dataset.baseLh || body.style.lineHeight || '1.14';
-    let currentPx = basePx;
-    const minPx = body.classList.contains('is-off') ? 8.5 : Math.min(basePx, 7.6);
+    const basePx=parseFloat(body.dataset.baseFont||body.style.fontSize)||10.5;
+    const baseLh=body.dataset.baseLh||body.style.lineHeight||'1.14';
+    let currentPx=basePx;
+    const minPx=body.classList.contains('is-off')?8.5:Math.min(basePx,7.6);
 
-    body.style.fontSize = currentPx + 'px';
-    body.style.lineHeight = baseLh;
+    body.style.fontSize=currentPx+'px';
+    body.style.lineHeight=baseLh;
 
-    let guard = 0;
-    while(guard < 120 && currentPx > minPx){
-      if(inner.scrollHeight <= availableH && inner.scrollWidth <= availableW) break;
-      currentPx = Math.max(minPx, +(currentPx - 0.15).toFixed(2));
-      body.style.fontSize = currentPx + 'px';
+    let guard=0;
+    while(guard<120&&currentPx>minPx){
+      if(inner.scrollHeight<=availableH&&inner.scrollWidth<=availableW) break;
+      currentPx=Math.max(minPx,+(currentPx-0.15).toFixed(2));
+      body.style.fontSize=currentPx+'px';
       guard++;
     }
-    if(inner.scrollHeight > availableH) body.style.lineHeight = '1.05';
-    body.dataset.fittedFont = String(currentPx);
-    body.dataset.fittedLh = body.style.lineHeight;
+    if(inner.scrollHeight>availableH) body.style.lineHeight='1.05';
+    body.dataset.fittedFont=String(currentPx);
+    body.dataset.fittedLh=body.style.lineHeight;
   });
 }
 
 function buildA4PreviewSheet(){
-  const listEl = document.getElementById('previewSheetsList');
+  const listEl=document.getElementById('previewSheetsList');
   if(!listEl) return;
-  const frag = document.createDocumentFragment();
+  const frag=document.createDocumentFragment();
 
-  getActiveCalendarSheetsData().forEach((s, i) => {
-    const scaler = document.createElement('div');
-    scaler.className = 'preview-scaler';
-    scaler.id = 'previewScaler_' + i;
+  getActiveCalendarSheetsData().forEach((s,i)=>{
+    const scaler=document.createElement('div');
+    scaler.className='preview-scaler';
+    scaler.id='previewScaler_'+i;
 
-    const sheet = document.createElement('div');
-    sheet.className = 'a4-sheet';
-    sheet.id = 'a4SheetMount_' + i;
-    sheet.innerHTML = buildSheetMarkup(s.titleId, s.calId, s.sigId);
+    const sheet=document.createElement('div');
+    sheet.className='a4-sheet';
+    sheet.id='a4SheetMount_'+i;
+    sheet.innerHTML=buildSheetMarkup(s.titleId,s.calId,s.sigId);
 
     scaler.append(sheet);
     frag.append(scaler);
@@ -5150,64 +4383,63 @@ function buildA4PreviewSheet(){
 }
 
 function updatePreviewScale(){
-  const modal = document.getElementById('a4PreviewModal');
+  const modal=document.getElementById('a4PreviewModal');
   if(!modal.classList.contains('open')) return;
-  const stage = document.getElementById('previewStage');
-  const frame = document.getElementById('previewDeviceFrame');
+  const stage=document.getElementById('previewStage');
+  const frame=document.getElementById('previewDeviceFrame');
 
-  const isPhoneSim = currentPreviewViewport === 'phone' && window.innerWidth > 800;
-  stage.classList.toggle('is-phone-sim', isPhoneSim);
-  frame.classList.toggle('phone-mode', isPhoneSim);
+  const isPhoneSim=currentPreviewViewport==='phone'&&window.innerWidth>800;
+  stage.classList.toggle('is-phone-sim',isPhoneSim);
+  frame.classList.toggle('phone-mode',isPhoneSim);
 
-  const sheets = document.querySelectorAll('#previewSheetsList .a4-sheet');
+  const sheets=document.querySelectorAll('#previewSheetsList .a4-sheet');
   if(!sheets.length) return;
 
-  const sheetW = sheets[0].offsetWidth || 1122.5;
-  const sheetH = sheets[0].offsetHeight || 793.7;
-  let scale = 1;
+  const sheetW=sheets[0].offsetWidth||1122.5;
+  const sheetH=sheets[0].offsetHeight||793.7;
+  let scale=1;
 
-  if(currentPreviewZoom === 'fit'){
-    const container = isPhoneSim ? frame : stage;
-    const padX = isPhoneSim ? 24 : 36;
-    const padY = isPhoneSim ? 44 : 36;
-    const availW = Math.max(220, container.clientWidth - padX);
-    const availH = Math.max(180, container.clientHeight - padY);
-    scale = Math.min(availW / sheetW, availH / sheetH, 1.15);
-  } else {
-    scale = Number(currentPreviewZoom) || 1;
+  if(currentPreviewZoom==='fit'){
+    const container=isPhoneSim?frame:stage;
+    const padX=isPhoneSim?24:36;
+    const padY=isPhoneSim?44:36;
+    const availW=Math.max(220,container.clientWidth-padX);
+    const availH=Math.max(180,container.clientHeight-padY);
+    scale=Math.min(availW/sheetW,availH/sheetH,1.15);
+  }else{
+    scale=Number(currentPreviewZoom)||1;
   }
 
-  sheets.forEach(sheet => {
-    const scaler = sheet.parentElement;
-    sheet.style.transform = 'scale('+scale+')';
+  sheets.forEach(sheet=>{
+    const scaler=sheet.parentElement;
+    sheet.style.transform='scale('+scale+')';
     if(scaler){
-      scaler.style.width = Math.round(sheetW * scale) + 'px';
-      scaler.style.height = Math.round(sheetH * scale) + 'px';
+      scaler.style.width=Math.round(sheetW*scale)+'px';
+      scaler.style.height=Math.round(sheetH*scale)+'px';
     }
   });
 }
 
 function setPreviewViewport(vp){
-  currentPreviewViewport = vp;
-  document.querySelectorAll('#previewViewportControls button').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.vp === vp);
+  currentPreviewViewport=vp;
+  document.querySelectorAll('#previewViewportControls button').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.vp===vp);
   });
   updatePreviewScale();
 }
 
 function setPreviewZoom(z){
-  currentPreviewZoom = z;
-  document.querySelectorAll('#previewZoomControls button').forEach(btn => {
-    btn.classList.toggle('active', String(btn.dataset.zoom) === String(z));
+  currentPreviewZoom=z;
+  document.querySelectorAll('#previewZoomControls button').forEach(btn=>{
+    btn.classList.toggle('active',String(btn.dataset.zoom)===String(z));
   });
   updatePreviewScale();
 }
 
 function openA4Preview(){
-  closeMusicDrawer();
   closeNewCalPopover();
   buildA4PreviewSheet();
-  const modal = document.getElementById('a4PreviewModal');
+  const modal=document.getElementById('a4PreviewModal');
   modal.classList.add('open');
   setPreviewViewport('desktop');
   setPreviewZoom('fit');
@@ -5218,26 +4450,26 @@ function closeA4Preview(){
 }
 
 function prepareExactPrintWrapper(){
-  const wrapper = document.getElementById('printSheetWrapper');
+  const wrapper=document.getElementById('printSheetWrapper');
   if(!wrapper) return;
 
-  const existingPreviewSheets = document.querySelectorAll('#previewSheetsList .a4-sheet');
-  if(existingPreviewSheets.length > 0 && document.getElementById('a4PreviewModal')?.classList.contains('open')){
-    const frag = document.createDocumentFragment();
-    existingPreviewSheets.forEach((pvSheet, i) => {
-      const clonedSheet = pvSheet.cloneNode(true);
+  const existingPreviewSheets=document.querySelectorAll('#previewSheetsList .a4-sheet');
+  if(existingPreviewSheets.length>0&&document.getElementById('a4PreviewModal')?.classList.contains('open')){
+    const frag=document.createDocumentFragment();
+    existingPreviewSheets.forEach((pvSheet,i)=>{
+      const clonedSheet=pvSheet.cloneNode(true);
       clonedSheet.removeAttribute('id');
-      clonedSheet.style.position = 'relative';
-      clonedSheet.style.top = 'auto';
-      clonedSheet.style.left = 'auto';
-      clonedSheet.style.transform = 'none';
-      clonedSheet.style.margin = '0';
-      clonedSheet.style.boxShadow = 'none';
-      if(i === 0){
+      clonedSheet.style.position='relative';
+      clonedSheet.style.top='auto';
+      clonedSheet.style.left='auto';
+      clonedSheet.style.transform='none';
+      clonedSheet.style.margin='0';
+      clonedSheet.style.boxShadow='none';
+      if(i===0){
         frag.append(clonedSheet);
-      } else {
-        const pageBreak = document.createElement('div');
-        pageBreak.className = 'print-page-break';
+      }else{
+        const pageBreak=document.createElement('div');
+        pageBreak.className='print-page-break';
         pageBreak.append(clonedSheet);
         frag.append(pageBreak);
       }
@@ -5247,25 +4479,24 @@ function prepareExactPrintWrapper(){
     return;
   }
 
-  wrapper.style.cssText = 'display:block;position:fixed;left:-99999px;top:0;width:297mm;visibility:hidden;pointer-events:none;';
-  wrapper.innerHTML = buildAllPrintSheetsMarkup();
+  wrapper.style.cssText='display:block;position:fixed;left:-99999px;top:0;width:297mm;visibility:hidden;pointer-events:none;';
+  wrapper.innerHTML=buildAllPrintSheetsMarkup();
   fitPreviewSheetTextSizes(wrapper);
 
-  wrapper.querySelectorAll('.pv-body').forEach(body => {
-    const fittedFont = body.dataset.fittedFont || body.dataset.baseFont || parseFloat(body.style.fontSize);
-    const fittedLh = body.dataset.fittedLh || body.dataset.baseLh || body.style.lineHeight;
-    if(fittedFont) body.style.fontSize = fittedFont + 'px';
-    if(fittedLh) body.style.lineHeight = fittedLh;
+  wrapper.querySelectorAll('.pv-body').forEach(body=>{
+    const fittedFont=body.dataset.fittedFont||body.dataset.baseFont||parseFloat(body.style.fontSize);
+    const fittedLh=body.dataset.fittedLh||body.dataset.baseLh||body.style.lineHeight;
+    if(fittedFont) body.style.fontSize=fittedFont+'px';
+    if(fittedLh) body.style.lineHeight=fittedLh;
   });
 
   wrapper.removeAttribute('style');
 }
 
 function triggerExactPrint(){
-  closeMusicDrawer();
   closeNewCalPopover();
   prepareExactPrintWrapper();
-  requestAnimationFrame(() => {
+  requestAnimationFrame(()=>{
     window.print();
   });
 }
@@ -5273,43 +4504,39 @@ function triggerExactPrint(){
 function printFromPreview(){
   prepareExactPrintWrapper();
   closeA4Preview();
-  requestAnimationFrame(() => {
+  requestAnimationFrame(()=>{
     window.print();
   });
 }
 
-window.addEventListener('resize', () => {
+window.addEventListener('resize',()=>{
   updatePreviewScale();
-  document.querySelectorAll('.taskpick.dropdown-open').forEach(p => {
-    const tgl = p.querySelector('.tasktoggle');
-    const tl = p.querySelector('.tasklist');
-    if(tgl && tl && tl.style.display !== 'none') positionTaskDropdown(tgl, tl, p);
+  document.querySelectorAll('.taskpick.dropdown-open').forEach(p=>{
+    const tgl=p.querySelector('.tasktoggle');
+    const tl=p.querySelector('.tasklist');
+    if(tgl&&tl&&tl.style.display!=='none') positionTaskDropdown(tgl,tl,p);
   });
 });
 
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape'){
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
     closeA4Preview();
     closeNewCalPopover();
-    closeMusicDrawer();
   }
 });
 
-document.addEventListener('click', function(event){
-  if(!event.target.closest('#newCalPopover') && !event.target.closest('#newCalendarLeftTag')){
+document.addEventListener('click',function(event){
+  if(!event.target.closest('#newCalPopover')&&!event.target.closest('#newCalendarLeftTag')){
     closeNewCalPopover();
-  }
-  if(!event.target.closest('#musicDrawer') && !event.target.closest('#musicRightTag')){
-    closeMusicDrawer();
   }
   if(!event.target.closest('.taskpick')){
     document.querySelectorAll('.taskpick.dropdown-open').forEach(function(p){
-      p.classList.remove('dropdown-open', 'align-left-edge');
+      p.classList.remove('dropdown-open','align-left-edge');
       p.closest('.day')?.classList.remove('dropdown-open');
-      const list = p.querySelector('.tasklist');
+      const list=p.querySelector('.tasklist');
       if(list){
-        list.style.display = 'none';
-        list.style.transform = '';
+        list.style.display='none';
+        list.style.transform='';
       }
     });
   }
@@ -5317,116 +4544,116 @@ document.addEventListener('click', function(event){
     document.querySelectorAll('.shift-pick.dropdown-open').forEach(function(p){
       p.classList.remove('dropdown-open');
       p.closest('.day')?.classList.remove('dropdown-open');
-      const sm = p.querySelector('.shift-menu');
-      if(sm) sm.style.display = 'none';
+      const sm=p.querySelector('.shift-menu');
+      if(sm) sm.style.display='none';
     });
   }
 });
 
-window.addEventListener('scroll', function(e){
-  if(e.target && e.target.closest && (e.target.closest('.shift-menu') || e.target.closest('.tasklist'))) return;
+window.addEventListener('scroll',function(e){
+  if(e.target&&e.target.closest&&(e.target.closest('.shift-menu')||e.target.closest('.tasklist'))) return;
   document.querySelectorAll('.taskpick.dropdown-open').forEach(function(p){
-    const tgl = p.querySelector('.tasktoggle');
-    const tl = p.querySelector('.tasklist');
-    if(tgl && tl && tl.style.display !== 'none') positionTaskDropdown(tgl, tl, p);
+    const tgl=p.querySelector('.tasktoggle');
+    const tl=p.querySelector('.tasklist');
+    if(tgl&&tl&&tl.style.display!=='none') positionTaskDropdown(tgl,tl,p);
   });
   document.querySelectorAll('.shift-pick.dropdown-open').forEach(function(p){
-    const toggle = p.querySelector('.shift-toggle');
-    const menu = p.querySelector('.shift-menu');
-    if(!toggle || !menu) return;
-    const rect = toggle.getBoundingClientRect();
-    const headerEl = document.querySelector('header');
-    const headerBottom = headerEl ? Math.max(0, headerEl.getBoundingClientRect().bottom) : 0;
-    if(rect.bottom <= headerBottom + 2 || rect.top >= window.innerHeight - 6){
+    const toggle=p.querySelector('.shift-toggle');
+    const menu=p.querySelector('.shift-menu');
+    if(!toggle||!menu) return;
+    const rect=toggle.getBoundingClientRect();
+    const headerEl=document.querySelector('header');
+    const headerBottom=headerEl?Math.max(0,headerEl.getBoundingClientRect().bottom):0;
+    if(rect.bottom<=headerBottom+2||rect.top>=window.innerHeight-6){
       p.classList.remove('dropdown-open');
       p.closest('.day')?.classList.remove('dropdown-open');
-      menu.style.display = 'none';
+      menu.style.display='none';
       return;
     }
-    positionShiftMenu(toggle, menu, p, p.closest('.day'));
+    positionShiftMenu(toggle,menu,p,p.closest('.day'));
   });
-}, true);
+},true);
 
 (function(){
-  let activeTip = null;
-  let hideTimer = null;
+  let activeTip=null;
+  let hideTimer=null;
 
   function removeTip(){
     if(hideTimer){
       clearTimeout(hideTimer);
-      hideTimer = null;
+      hideTimer=null;
     }
-    if(activeTip && activeTip.parentNode){
+    if(activeTip&&activeTip.parentNode){
       activeTip.parentNode.removeChild(activeTip);
     }
-    activeTip = null;
+    activeTip=null;
   }
 
   function showAboveCheckbox(cb){
     removeTip();
-    const row = cb.closest('label') || cb;
-    const tip = document.createElement('div');
-    tip.className = 'task-click-limit-tip';
-    tip.textContent = 'Maximum of 7 tasks only.';
-    tip.style.cssText = 'position:fixed;z-index:100000;background:#dc2626;color:#ffffff;font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px;box-shadow:0 6px 16px rgba(15,23,42,0.25);pointer-events:none;white-space:nowrap;transform:translate(-50%,-100%);';
+    const row=cb.closest('label')||cb;
+    const tip=document.createElement('div');
+    tip.className='task-click-limit-tip';
+    tip.textContent='Maximum of 7 tasks only.';
+    tip.style.cssText='position:fixed;z-index:100000;background:#dc2626;color:#ffffff;font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px;box-shadow:0 6px 16px rgba(15,23,42,0.25);pointer-events:none;white-space:nowrap;transform:translate(-50%,-100%);';
     document.body.appendChild(tip);
 
-    const rect = row.getBoundingClientRect();
-    let left = rect.left + Math.min(rect.width * 0.5, 70);
-    const tipW = tip.offsetWidth || 135;
-    left = Math.max(8 + tipW / 2, Math.min(window.innerWidth - 8 - tipW / 2, left));
-    let top = rect.top - 6;
-    if(top < 28){
-      top = rect.bottom + 6;
-      tip.style.transform = 'translate(-50%,0)';
+    const rect=row.getBoundingClientRect();
+    let left=rect.left+Math.min(rect.width*0.5,70);
+    const tipW=tip.offsetWidth||135;
+    left=Math.max(8+tipW/2,Math.min(window.innerWidth-8-tipW/2,left));
+    let top=rect.top-6;
+    if(top<28){
+      top=rect.bottom+6;
+      tip.style.transform='translate(-50%,0)';
     }
-    tip.style.left = left + 'px';
-    tip.style.top = top + 'px';
-    activeTip = tip;
+    tip.style.left=left+'px';
+    tip.style.top=top+'px';
+    activeTip=tip;
 
-    hideTimer = setTimeout(removeTip, 1800);
+    hideTimer=setTimeout(removeTip,1800);
   }
 
-  document.addEventListener('change', function(e){
-    const cb = e.target;
-    if(!cb.matches('.task-checkbox-items input[type="checkbox"]') || !cb.checked) return;
-    const itemsWrap = cb.closest('.task-checkbox-items');
-    if(itemsWrap && itemsWrap.querySelectorAll('input[type="checkbox"]:checked').length > 7){
-      cb.checked = false;
+  document.addEventListener('change',function(e){
+    const cb=e.target;
+    if(!cb.matches('.task-checkbox-items input[type="checkbox"]')||!cb.checked) return;
+    const itemsWrap=cb.closest('.task-checkbox-items');
+    if(itemsWrap&&itemsWrap.querySelectorAll('input[type="checkbox"]:checked').length>7){
+      cb.checked=false;
       showAboveCheckbox(cb);
     }
   });
 
-  document.addEventListener('scroll', removeTip, true);
-  window.addEventListener('resize', removeTip);
+  document.addEventListener('scroll',removeTip,true);
+  window.addEventListener('resize',removeTip);
 })();
 
-window.addEventListener('beforeprint', function(){
-  const wrapper = document.getElementById('printSheetWrapper');
-  if(wrapper && !wrapper.innerHTML.trim()){
+window.addEventListener('beforeprint',function(){
+  const wrapper=document.getElementById('printSheetWrapper');
+  if(wrapper&&!wrapper.innerHTML.trim()){
     prepareExactPrintWrapper();
   }
 });
-window.addEventListener('afterprint', function(){
-  const wrapper = document.getElementById('printSheetWrapper');
+window.addEventListener('afterprint',function(){
+  const wrapper=document.getElementById('printSheetWrapper');
   if(wrapper){
-    wrapper.innerHTML = '';
+    wrapper.innerHTML='';
     wrapper.removeAttribute('style');
   }
 });
 
 (function init(){
-  const now = new Date();
-  const ySel = document.getElementById('year');
-  const mSel = document.getElementById('month');
-  if([...ySel.options].some(o => Number(o.value) === now.getFullYear())){
-    ySel.value = String(now.getFullYear());
+  const now=new Date();
+  const ySel=document.getElementById('year');
+  const mSel=document.getElementById('month');
+  if([...ySel.options].some(o=>Number(o.value)===now.getFullYear())){
+    ySel.value=String(now.getFullYear());
   }
-  mSel.value = String(now.getMonth());
+  mSel.value=String(now.getMonth());
 
-  const savedPages = Number(localStorage.getItem('workplan-total-pages') || '1');
-  totalCalendarPages = (savedPages >= 1 && savedPages <= 6) ? savedPages : 1;
-  pendingPageCount = Math.max(2, totalCalendarPages || 2);
+  const savedPages=Number(localStorage.getItem('workplan-total-pages')||'1');
+  totalCalendarPages=(savedPages>=1&&savedPages<=6)?savedPages:1;
+  pendingPageCount=Math.max(2,totalCalendarPages||2);
   syncPageSelectorUI();
 
   render();
