@@ -4673,7 +4673,8 @@ function updateHeaderMp3MarqueeTitle(){
   if(btn&&activeTrack){
     btn.title=`${title} — click to change .mp3 files`;
   }
-  const needsScroll=Boolean(activeTrack)&&title.length>12;
+  const isMobilePhone=typeof window!=='undefined'&&window.innerWidth<=580;
+  const needsScroll=!isMobilePhone&&Boolean(activeTrack)&&title.length>12;
   box.classList.toggle('is-scrolling',needsScroll);
   if(needsScroll){
     el.textContent=`${title}   •   ${title}   •   `;
@@ -5091,6 +5092,7 @@ if(typeof document!=='undefined'){
     bootHeaderMp3Engine();
   }
   window.addEventListener('resize',()=>{
+    updateHeaderMp3MarqueeTitle();
     if(!(headerDeviceAudioEl&&!headerDeviceAudioEl.paused)){
       drawHeaderVeinWaveFrame();
     }
